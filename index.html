@@ -166,21 +166,21 @@
 <header><button class="brand" data-view="home" aria-label="Inicio J40"><span id="headerWordmark">J40</span><img id="headerLogo" class="header-logo" alt="J40" hidden=""></button><nav><button data-view="home" class="">Inicio</button><button id="navComps">Composiciones</button><button data-view="about">Sobre el autor</button><button data-view="contact">Contacto</button></nav></header>
 <section id="home" class="screen active"><div class="hero"><img id="heroImg" alt="Retrato J40" hidden="" style="inset: 50% auto auto 50%; width: 100%; height: 100%; transform: translate(-50%, -50%);"><img id="heroLogo" class="season-logo" alt="Logo J40" style="left: 33.4348%; top: 53.2658%; width: 40.5078%; height: auto; opacity: 1; z-index: 2;"><div id="heroExtras" class="extra-layers"></div><div class="copy no-image with-wordmark" id="copy"><div class="hero-brand">J40</div><p>Autor y compositor</p><div class="drop" id="drop"><button id="explore" class="outline" aria-expanded="false">Explorar composiciones</button><div class="menu"><button data-view="public"><span class="gold">♫</span>Público</button><button data-view="gate"><span class="gold">♙</span>Privado 🔒</button></div></div></div></div><div class="home-builder" id="homeBlocks"></div></section>
 <section id="gate" class="screen"><div class="hero gate"><img id="gateImg" class="hero-photo" alt="" hidden="" style="inset: 50% auto auto 50%; width: 100%; height: 100%; transform: translate(-50%, -50%);"><form id="gateForm" class="gate-form"><span class="gold" style="font-size:30px">🔒</span><h1>Ideas para la canción terminada</h1><p>Acceso reservado a personas autorizadas.</p><input id="onlineEmail" class="field" type="email" placeholder="Correo electr&#243;nico" autocomplete="username" aria-label="Correo electr&#243;nico" hidden><input id="password" class="field" type="password" placeholder="Contraseña de acceso" autocomplete="current-password" aria-label="Contraseña de acceso"><button class="outline">Acceder</button><p id="gateMessage" class="notice"></p><button type="button" id="onlineMode" class="back" hidden aria-pressed="false">Acceso de administrador</button><button type="button" class="back" data-view="home">Volver a composiciones</button><button type="button" id="preview" class="small hidden">Vista previa local del catálogo privado</button></form></div></section>
-<section id="onlinePrivate" class="screen catalog"><div class="titlebar"><h1>Ideas para la canci&#243;n terminada</h1><button id="onlineLogout" class="back">Cerrar sesi&#243;n</button></div><div id="onlineAccessPanel" class="online-access-panel"><h2 id="onlineRoleTitle">Acceso autorizado</h2><p id="onlineRoleMessage"></p><p>El cat&#225;logo musical en l&#237;nea est&#225; en preparaci&#243;n.</p><button type="button" class="outline" data-view="home">Volver al inicio</button></div><div id="onlineAdminPanel" class="admin-layout online-admin-layout" hidden>
-<form id="onlineUploadForm" class="panel">
-<h2>Subir m&uacute;sica</h2>
-<label>G&eacute;nero<input id="onlineGenre" list="onlineGenres" required maxlength="120" placeholder="Ej. Cumbia"></label><datalist id="onlineGenres"></datalist>
-<label>Proyecto / artista<input id="onlineProject" list="onlineProjects" required maxlength="120" placeholder="Ej. J40"></label><datalist id="onlineProjects"></datalist>
-<label>&Aacute;lbum<input id="onlineAlbum" list="onlineAlbums" required maxlength="120" placeholder="Nombre del &aacute;lbum"></label><datalist id="onlineAlbums"></datalist>
-<label>Archivos MP3 o WAV<input id="onlineFiles" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav" multiple required></label>
-<p class="notice">Hasta 50 MB por archivo. El nombre del archivo ser&aacute; el t&iacute;tulo de la canci&oacute;n.</p>
-<button class="outline" id="onlineUploadButton" type="submit">Subir al cat&aacute;logo privado</button>
-<p id="onlineUploadStatus" role="status" class="status"></p>
-</form>
-<div class="panel"><div class="titlebar"><h2>Cat&aacute;logo privado</h2><button type="button" id="onlineReload" class="small">Actualizar</button></div>
-<p id="onlineCatalogStatus" role="status" class="notice"></p><div id="onlineTrackList"></div>
-<div id="onlineAudioPanel" hidden><p id="onlineAudioTitle"></p><audio id="onlineAudio" controls controlslist="nodownload" preload="none"></audio></div>
-</div></div></section><section id="private" class="screen catalog"><div class="titlebar"><h1>Ideas para la canción terminada</h1><button id="logout" class="back">Cerrar sesión</button></div><div id="genres" class="genres"></div><div class="cols"><aside id="albums" class="albums"></aside><div class="tracks-col"><h2 id="albumTitle"></h2><p id="albumArtist" class="subtitle"></p><div id="privateTracks"></div></div><div id="privatePlayer" class="player"></div></div></section>
+<section id="onlinePrivate" class="screen catalog"><div class="titlebar"><h1>Ideas para la canci&#243;n terminada</h1><button id="onlineLogout" class="back">Cerrar sesi&#243;n</button></div><div id="onlineAccessPanel" class="online-access-panel"><h2 id="onlineRoleTitle">Acceso autorizado</h2><p id="onlineRoleMessage"></p><p>El cat&#225;logo musical en l&#237;nea est&#225; en preparaci&#243;n.</p><button type="button" class="outline" data-view="home">Volver al inicio</button></div><div id="onlineAdminPanel" hidden>
+<div id="onlineGenres" class="genres"></div>
+<div class="cols"><aside id="onlineAlbums" class="albums"></aside>
+<div class="tracks-col"><h2 id="onlineAlbumTitle"></h2><p id="onlineAlbumArtist" class="subtitle"></p>
+<div class="upload-bar"><button id="onlineAddFiles" type="button" class="small">+ A&ntilde;adir audios</button><button id="onlineFolderButton" type="button" class="small">Importar carpeta</button><button id="onlineReload" type="button" class="small">Actualizar</button></div>
+<input id="onlineFiles" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav" multiple hidden><input id="onlineFolder" type="file" webkitdirectory multiple hidden>
+<p id="onlineUploadStatus" class="import-status" role="status"></p><div id="onlineTrackList"></div></div>
+<div id="onlinePlayer" class="player"><div id="onlineCover" class="cover"></div><button type="button" id="onlineCoverButton" class="small">Agregar portada</button><input id="onlineCoverFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<h3 id="onlineAudioTitle">Selecciona una canci&oacute;n</h3><p id="onlineAudioArtist"></p>
+<audio id="onlineAudio" preload="none" hidden></audio>
+<input id="onlineSeek" type="range" min="0" max="1000" value="0" aria-label="Progreso de reproducci&oacute;n" disabled>
+<div class="time"><span id="onlineNow">0:00</span><span id="onlineDuration">0:00</span></div>
+<div class="transport"><button id="onlinePrev" aria-label="Anterior" disabled>&#9198;</button><button id="onlinePlay" class="play" aria-label="Reproducir" disabled>&#9654;</button><button id="onlineNext" aria-label="Siguiente" disabled>&#9197;</button></div>
+<input id="onlineVolume" type="range" min="0" max="1" step=".01" value="1" aria-label="Volumen">
+<p id="onlineCatalogStatus" role="status" class="notice"></p></div></div></div></section><section id="private" class="screen catalog"><div class="titlebar"><h1>Ideas para la canción terminada</h1><button id="logout" class="back">Cerrar sesión</button></div><div id="genres" class="genres"></div><div class="cols"><aside id="albums" class="albums"></aside><div class="tracks-col"><h2 id="albumTitle"></h2><p id="albumArtist" class="subtitle"></p><div id="privateTracks"></div></div><div id="privatePlayer" class="player"></div></div></section>
 <section id="public" class="screen catalog"><h1>Composiciones</h1><input id="search" class="field search" placeholder="Buscar una canción…"><div class="cols public-cols"><div class="tracks-col" id="publicTracks"></div><div class="player" id="publicPlayer"></div></div></section>
 <section id="about" class="screen"><div class="about"><img id="aboutImg" alt="" hidden=""><button id="editBiography" class="small about-edit hidden">✎ Editar biografía</button><div><h1>Sobre el autor</h1><div id="bio" class="rich-body" style="white-space: normal;"><h1>J40 — Sobre el autor</h1><p>Mi nombre es Juan Oyanedel, y la música ha sido parte de mi vida desde que tengo memoria.</p><p>Crecí en una familia apasionada por la música, rodeado de los distintos gustos de mis hermanos y mis padres. Desde pequeño aprendí a disfrutar de diferentes estilos, sin sentir la necesidad de identificarme exclusivamente con uno de ellos.</p><p>En la misma calle donde crecí vivía una familia de músicos que, con el paso de los años, alcanzaría reconocimiento. No tenía más de diez años cuando uno de mis vecinos comenzó su carrera musical. Mientras escuchaba sus ensayos, practicaba por mi cuenta en el patio de mi casa.</p><p>Mi primera experiencia sobre un escenario fue durante una presentación escolar, sosteniendo una caja para que uno de mis amigos pudiera tocarla. Más adelante, esos mismos amigos me incorporaron como güirista y segunda voz. Son recuerdos sencillos que conservo con mucho cariño.</p><p><strong>El nacimiento de un compositor</strong></p><p>Mi camino en la composición comenzó a mediados de 2017, cuando un amigo de la infancia compartió en Facebook un riff de blues. Al escucharlo, encontré casi de inmediato las palabras que acompañarían aquella melodía.</p><p>Así nació mi primera composición. Quizás no fue la mejor, pero bastaron un par de minutos para descubrir algo que hasta entonces no había explorado.</p><p>Desde aquel momento comencé a buscar pistas instrumentales y acompañamientos de libre uso para practicar diariamente. Me propuse un desafío personal: componer diez canciones al día.</p><p>Tiempo después, mientras tocaba la guitarra y buscaba las palabras para una melodía que ya comenzaba a tomar forma, mi hija menor dijo una frase que encajó casi perfectamente con aquellas notas. Sin proponérselo, me había entregado parte del coro.</p><p>Así nació mi primera composición desarrollada casi íntegramente por mí. Una canción cuyo origen jamás olvidaré.</p><p><strong>Influencias musicales</strong></p><p>Mi identidad musical se nutre de una gran diversidad de artistas y agrupaciones, entre ellos Bronco, Marisela, Ace of Base, Dr. Alban, Twenty 4 Seven, Deep Purple, Dream Theater y Rhapsody.</p><p>Dentro de la cumbia, Los Wawancó ocuparon un lugar especial entre mis preferencias. Posteriormente, el movimiento tropical argentino me permitió descubrir agrupaciones como Red, Green, Ráfaga, La Rosa y Potencia.</p><p>Con Potencia comprendí la libertad expresiva que podía alcanzar un vocalista, mientras que con el grupo La Cumbia descubrí las posibilidades de la guitarra dentro de este género.</p><p>Todas estas influencias me permitieron desarrollar una identidad musical abierta, explorando distintos estilos sin encasillar mi creatividad.</p><p><strong>El significado de J40</strong></p><p>J40 nace de la unión entre la inicial de mi nombre y una edad que marcó profundamente mi vida: los cuarenta años.</p><p>Fue una etapa de transformación personal, en la que dejé atrás mucho de lo que conocía y de aquello que me representaba.</p><p>A los cuarenta años comencé a comprender quién había sido, quién era y qué debía hacer de ahí en adelante.</p><p>J40 representa ese descubrimiento.</p><p><strong>La búsqueda de un propósito</strong></p><p>Compongo por una necesidad interior, por ese vacío constante que intento llenar a través de las palabras y las melodías. Es una búsqueda permanente de aquella canción perfecta que todavía no encuentro.</p><p>Mis composiciones nacen de vivencias personales y ajenas. Busco que quien las escuche pueda sentirse acompañado, que comprenda que no está solo, que otras personas han vivido experiencias similares y que es posible superarlas.</p><p>No pretendo tener todas las respuestas. Solo espero que alguna de mis canciones pueda acompañar a alguien en un momento importante de su vida.</p><p>Con el paso del tiempo, aquella búsqueda se ha transformado en mi propósito.</p><p><strong>Y mientras exista algo que expresar, seguiré componiendo.</strong></p><p><em>Juan Oyanedel — J40</em><br><em>Autor y compositor</em></p></div></div></div></section>
 <section id="bioeditor" class="screen rich-edit-section"><div class="rich-head"><h1>Editar biografía</h1><div class="admin-actions"><button id="richCancel" class="small">Cancelar</button><button id="richSave" class="outline">Guardar biografía</button></div></div><div class="rich-toolbar" id="richToolbar">
@@ -251,92 +251,105 @@ async function onlineRequest(path,{token=null,body=null}={}){
  if(!response.ok)throw new Error('Solicitud rechazada');
  return result;
 }
-let onlineCatalogBusy=false,onlineAudioUrl=null,onlineAudioRequest=0;
-const onlineTrackFields='id,genre,project,album,title,format,size_bytes,ready,created_at';
-function onlineAdminSession(){const session=onlineSession;if(!session||session.role!=='admin'||Date.now()>=session.expiresAt)throw Error('La sesión de administrador no está activa.');return session}
-function ensureOnlineSession(session){if(onlineSession!==session||Date.now()>=session.expiresAt)throw Error('La sesión terminó.')}
+let onlineCatalogBusy=false,onlineAudioUrl=null,onlineAudioRequest=0,onlineLayout=[],onlineRows=[],onlineGenreIndex=0,onlineProjectIndex=0,onlineAlbumIndex=0,onlineTargetSlot=null,onlineSelected=null;
+const onlineTrackFields='id,genre,project,album,title,format,size_bytes,ready,created_at,slot';
+function onlineAdminSession(){const session=onlineSession;if(!session||session.role!=='admin'||Date.now()>=session.expiresAt)throw Error('La sesi\u00f3n de administrador no est\u00e1 activa.');return session}
+function ensureOnlineSession(session){if(onlineSession!==session||Date.now()>=session.expiresAt)throw Error('La sesi\u00f3n termin\u00f3.')}
 async function catalogRequest(session,path,options={}){
- ensureOnlineSession(session);
- const headers={'apikey':J40_SUPABASE_PUBLIC_KEY,Authorization:'Bearer '+session.token,...options.headers};
+ ensureOnlineSession(session);const headers={'apikey':J40_SUPABASE_PUBLIC_KEY,Authorization:'Bearer '+session.token,...options.headers};
  const res=await fetch(J40_SUPABASE_URL+path,{method:options.method||'GET',headers,body:options.body,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
- if(!res.ok){let error=new Error('Supabase rechazó la solicitud (HTTP '+res.status+').');error.http=res.status;throw error}
+ if(!res.ok)throw Error('Supabase rechaz\u00f3 la solicitud (HTTP '+res.status+').');
  ensureOnlineSession(session);return res;
 }
 const j40TrackPath=row=>'tracks/'+row.id+'.'+row.format;
-function clearOnlineAudio(){
- onlineAudioRequest++;const audio=$('onlineAudio');audio.pause();audio.removeAttribute('src');audio.load();
- if(onlineAudioUrl)URL.revokeObjectURL(onlineAudioUrl);onlineAudioUrl=null;$('onlineAudioPanel').hidden=true;$('onlineAudioTitle').textContent='';
+function onlineCurrent(){const g=onlineLayout[onlineGenreIndex],p=g?.projects[onlineProjectIndex],a=p?.albums[onlineAlbumIndex];return g&&p&&a?{g,p,a}:null}
+function albumRows(cur=onlineCurrent()){return cur?onlineRows.filter(r=>r.genre===cur.g.name&&r.project===cur.p.name&&r.album===cur.a.name).sort((a,b)=>(a.slot??999)-(b.slot??999)||a.created_at.localeCompare(b.created_at)):[]}
+function occupiedSlots(cur=onlineCurrent()){const result=new Map(),rows=albumRows(cur);for(const row of rows)if(row.slot!=null)result.set(row.slot,row);for(const row of rows)if(row.slot==null){let n=1;while(result.has(n))n++;result.set(n,row)}return result}
+function clearOnlineAudio(){onlineAudioRequest++;const audio=$('onlineAudio');audio.pause();audio.removeAttribute('src');audio.load();if(onlineAudioUrl)URL.revokeObjectURL(onlineAudioUrl);onlineAudioUrl=null;onlineSelected=null;updateOnlinePlayer()}
+function clearOnlineCatalog(){onlineLayout=[];onlineRows=[];onlineGenreIndex=onlineProjectIndex=onlineAlbumIndex=0;clearOnlineAudio();$('onlineAlbumTitle').textContent='';$('onlineAlbumArtist').textContent='';$('onlineAdminPanel').hidden=true;for(const id of ['onlineGenres','onlineAlbums','onlineTrackList','onlineCover'])$(id).replaceChildren();for(const id of ['onlineFiles','onlineFolder','onlineCoverFile'])$(id).value='';$('onlineUploadStatus').textContent='';$('onlineCatalogStatus').textContent=''}
+function setCatalogBusy(value){onlineCatalogBusy=value;for(const id of ['onlineAddFiles','onlineFolderButton','onlineReload','onlineCoverButton'])$(id).disabled=value;for(const b of $('onlineTrackList').querySelectorAll('button'))b.disabled=value}
+function updateOnlinePlayer(){
+ const audio=$('onlineAudio'),row=onlineSelected,cur=onlineCurrent(),duration=Number.isFinite(audio.duration)?audio.duration:0;
+ $('onlineAudioTitle').textContent=row?.title||'Selecciona una canci\u00f3n';$('onlineAudioArtist').textContent=cur?.p.name||'';
+ $('onlineSeek').disabled=!row||!duration;$('onlineSeek').value=duration?audio.currentTime/duration*1000:0;
+ $('onlineNow').textContent=fmt(audio.currentTime||0);$('onlineDuration').textContent=fmt(duration);
+ $('onlinePlay').disabled=!row;$('onlinePlay').textContent=audio.paused?'\u25b6':'\u2161';
+ const ready=albumRows().filter(r=>r.ready),index=ready.findIndex(r=>r.id===row?.id);$('onlinePrev').disabled=index<=0;$('onlineNext').disabled=index<0||index>=ready.length-1;
 }
-function clearOnlineCatalog(){clearOnlineAudio();$('onlineAdminPanel').hidden=true;$('onlineTrackList').replaceChildren();$('onlineUploadForm').reset();$('onlineUploadStatus').textContent='';$('onlineCatalogStatus').textContent='';for(const id of ['onlineGenres','onlineProjects','onlineAlbums'])$(id).replaceChildren()}
-function setCatalogBusy(value){onlineCatalogBusy=value;$('onlineUploadButton').disabled=value;$('onlineReload').disabled=value;$('onlineUploadForm').querySelectorAll('input').forEach(el=>el.disabled=value)}
-function catalogOptions(id,values){const list=$(id);list.replaceChildren();for(const value of [...new Set(values)].sort()){const opt=document.createElement('option');opt.value=value;list.append(opt)}}
+function renderOnlineCatalog(){
+ const genres=$('onlineGenres'),albums=$('onlineAlbums'),tracks=$('onlineTrackList'),cover=$('onlineCover');genres.replaceChildren();albums.replaceChildren();tracks.replaceChildren();cover.replaceChildren();
+ onlineLayout.forEach((g,i)=>{if(i)genres.append(el('span','','\u00b7'));genres.append(button(g.name,()=>{if(onlineCatalogBusy)return;clearOnlineAudio();onlineGenreIndex=i;onlineProjectIndex=onlineAlbumIndex=0;renderOnlineCatalog()},i===onlineGenreIndex?'active':''))});
+ const genre=onlineLayout[onlineGenreIndex];genre?.projects.forEach((p,pi)=>{const block=el('div','project');block.append(el('h2','',p.name));p.albums.forEach((a,ai)=>block.append(button(a.name,()=>{if(onlineCatalogBusy)return;clearOnlineAudio();onlineProjectIndex=pi;onlineAlbumIndex=ai;renderOnlineCatalog()},pi===onlineProjectIndex&&ai===onlineAlbumIndex?'selected':'')));albums.append(block)});
+ const cur=onlineCurrent();$('onlineAlbumTitle').textContent=cur?.a.name||'Sin \u00e1lbumes';$('onlineAlbumArtist').textContent=cur?.p.name||'';
+ if(cur){if(typeof cur.a.cover==='string'&&/^data:image\/(png|jpeg|webp);base64,/.test(cur.a.cover)){const img=el('img');img.alt=cur.a.name;img.src=cur.a.cover;cover.append(img)}else cover.textContent=cur.a.name;$('onlineCoverButton').textContent=cur.a.cover?'Cambiar portada':'Agregar portada'}
+ const slots=occupiedSlots(cur),max=Math.max(10,...slots.keys());
+ for(let n=1;n<=max&&cur;n++){const row=slots.get(n),wrap=el('div','track-wrap'),b=el('button','track-row'+(!row?' slot':'')+(row?.id===onlineSelected?.id&&row?' selected':''));b.type='button';
+ b.append(el('span','',String(n).padStart(2,'0')),el('span','',row?(row.title+(row.ready?'':' (carga incompleta)')):'Espacio disponible'),el('span','round',row?(row.ready?'\u25b6':'!'):'+'));
+ b.onclick=()=>{if(onlineCatalogBusy)return;if(row?.ready)playOnlineTrack(row);else if(!row){onlineTargetSlot=n;$('onlineFiles').click()}};
+ wrap.append(b);if(row){const del=button('\u00d7',()=>removeOnlineTrack(row),'edit-track');del.title='Eliminar '+row.title;del.setAttribute('aria-label',del.title);wrap.append(del)}tracks.append(wrap)}
+ for(const id of ['onlineAddFiles','onlineFolderButton','onlineCoverButton'])$(id).disabled=!cur||onlineCatalogBusy;
+ updateOnlinePlayer();
+}
 async function loadOnlineCatalog(){
- let session;try{session=onlineAdminSession()}catch{return}
- const status=$('onlineCatalogStatus');status.textContent='Cargando catálogo...';
- try{
-  const response=await catalogRequest(session,'/rest/v1/j40_tracks?select='+onlineTrackFields+'&order=genre.asc,project.asc,album.asc,created_at.asc');
-  const rows=await response.json();ensureOnlineSession(session);
-  if(!Array.isArray(rows))throw Error('Respuesta inesperada');
-  const list=$('onlineTrackList');list.replaceChildren();
-  catalogOptions('onlineGenres',rows.map(r=>r.genre));catalogOptions('onlineProjects',rows.map(r=>r.project));catalogOptions('onlineAlbums',rows.map(r=>r.album));
-  status.textContent=rows.length?rows.length+' canciones registradas.':'No hay canciones todavía.';
-  for(const row of rows){
-   const item=el('div','online-track'),meta=el('div'),actions=el('div','actions');
-   meta.append(el('strong','',row.title),el('small','',row.genre+' / '+row.project+' / '+row.album+' · '+row.format.toUpperCase()+' · '+(row.size_bytes/1048576).toFixed(1)+' MB'+(row.ready?'':' · Carga incompleta')));
-   if(row.ready)actions.append(button('Escuchar',()=>playOnlineTrack(row),'small'));
-   actions.append(button('Eliminar',()=>removeOnlineTrack(row),'small'));item.append(meta,actions);list.append(item);
-  }
- }catch(error){if(onlineSession===session)status.textContent='No se pudo cargar. Verifica la configuración del catálogo en Supabase. '+error.message}
+ let session;try{session=onlineAdminSession()}catch{return}const status=$('onlineCatalogStatus');status.textContent='Cargando cat\u00e1logo...';
+ try{const [a,b]=await Promise.all([catalogRequest(session,'/rest/v1/j40_layout?id=eq.1&select=catalog'),catalogRequest(session,'/rest/v1/j40_tracks?select='+onlineTrackFields+'&order=created_at.asc')]);
+ const layouts=await a.json(),rows=await b.json();ensureOnlineSession(session);if(!Array.isArray(layouts[0]?.catalog)||!Array.isArray(rows))throw Error('No se encontr\u00f3 la estructura del cat\u00e1logo.');
+ onlineLayout=layouts[0].catalog;onlineRows=rows;renderOnlineCatalog();status.textContent='';
+ }catch(error){if(onlineSession===session)status.textContent='No se pudo abrir el cat\u00e1logo. '+error.message}
 }
 async function playOnlineTrack(row){
  if(onlineCatalogBusy)return;let session;try{session=onlineAdminSession()}catch{return}
- clearOnlineAudio();const request=onlineAudioRequest;
- $('onlineCatalogStatus').textContent='Preparando audio...';
+ clearOnlineAudio();const request=onlineAudioRequest;onlineSelected=row;renderOnlineCatalog();$('onlineCatalogStatus').textContent='Preparando audio...';
  try{const res=await catalogRequest(session,'/storage/v1/object/authenticated/j40-private/'+j40TrackPath(row));const blob=await res.blob();ensureOnlineSession(session);if(request!==onlineAudioRequest||view!=='onlinePrivate')return;
- onlineAudioUrl=URL.createObjectURL(blob);$('onlineAudio').src=onlineAudioUrl;$('onlineAudioTitle').textContent=row.title;$('onlineAudioPanel').hidden=false;$('onlineCatalogStatus').textContent='Audio listo.';await $('onlineAudio').play().catch(()=>{});
- }catch(error){if(onlineSession===session&&request===onlineAudioRequest)$('onlineCatalogStatus').textContent='No se pudo reproducir. '+error.message}
+ onlineAudioUrl=URL.createObjectURL(blob);$('onlineAudio').src=onlineAudioUrl;$('onlineCatalogStatus').textContent='';await $('onlineAudio').play().catch(()=>{});
+ }catch(error){if(onlineSession===session&&request===onlineAudioRequest){clearOnlineAudio();renderOnlineCatalog();$('onlineCatalogStatus').textContent='No se pudo reproducir. '+error.message}}
 }
+function stepOnline(dir){const list=albumRows().filter(r=>r.ready);const i=list.findIndex(r=>r.id===onlineSelected?.id);if(i>=0&&list[i+dir])playOnlineTrack(list[i+dir])}
+$('onlinePrev').onclick=()=>stepOnline(-1);$('onlineNext').onclick=()=>stepOnline(1);$('onlinePlay').onclick=()=>{const a=$('onlineAudio');if(!onlineAudioUrl)return;if(a.paused)a.play().catch(()=>{});else a.pause()};
+$('onlineSeek').oninput=()=>{const a=$('onlineAudio');if(Number.isFinite(a.duration))a.currentTime=a.duration*Number($('onlineSeek').value)/1000};$('onlineVolume').oninput=()=>{$('onlineAudio').volume=Number($('onlineVolume').value)};
+for(const event of ['timeupdate','loadedmetadata','play','pause'])$('onlineAudio').addEventListener(event,updateOnlinePlayer);
+$('onlineAudio').onended=()=>stepOnline(1);
 $('onlineReload').onclick=()=>{if(!onlineCatalogBusy)loadOnlineCatalog()};
-$('onlineUploadForm').onsubmit=async e=>{
- e.preventDefault();if(onlineCatalogBusy)return;let session;try{session=onlineAdminSession()}catch{return}
- const genre=$('onlineGenre').value.trim(),project=$('onlineProject').value.trim(),album=$('onlineAlbum').value.trim(),files=[...$('onlineFiles').files],status=$('onlineUploadStatus');
- if(!genre||!project||!album||!files.length){status.textContent='Completa los datos y selecciona los archivos.';return}
- if(files.some(f=>!(/\.(mp3|wav)$/i.test(f.name))||f.size<1||f.size>50000000)){status.textContent='Selecciona solamente MP3 o WAV de hasta 50 MB.';return}
+$('onlineAddFiles').onclick=()=>{onlineTargetSlot=null;$('onlineFiles').click()};
+$('onlineFolderButton').onclick=()=>{onlineTargetSlot=null;$('onlineFolder').click()};
+$('onlineFiles').onchange=()=>uploadOnlineFiles([...$('onlineFiles').files],onlineTargetSlot);
+$('onlineFolder').onchange=()=>uploadOnlineFiles([...$('onlineFolder').files].filter(f=>/\.(mp3|wav)$/i.test(f.name)),null);
+async function uploadOnlineFiles(files,slot){
+ if(onlineCatalogBusy)return;let session;try{session=onlineAdminSession()}catch{return}
+ const cur=onlineCurrent(),status=$('onlineUploadStatus');if(!cur||!files.length)return;
+ if(files.some(f=>!(/\.(mp3|wav)$/i.test(f.name))||f.size<1||f.size>50000000)){status.textContent='Selecciona MP3 o WAV de hasta 50 MB.';return}
+ const used=occupiedSlots(cur),starts=slot??1,available=Array.from({length:10},(_,i)=>i+1).filter(n=>n>=starts&&!used.has(n));
+ if(files.length>available.length){status.textContent='Solo quedan '+available.length+' espacios disponibles desde esa posici\u00f3n.';$('onlineFiles').value='';$('onlineFolder').value='';return}
+ files.sort((a,b)=>a.name.localeCompare(b.name,'es',{numeric:true,sensitivity:'base'}));
  setCatalogBusy(true);let count=0;
- try{
-  for(const file of files){
-   ensureOnlineSession(session);
-   const format=file.name.split('.').pop().toLowerCase();
-   const row={id:crypto.randomUUID(),genre,project,album,title:file.name.replace(/\.[^.]+$/,'').trim().slice(0,200)||'Sin título',format,size_bytes:file.size,ready:false};
-   status.textContent='Subiendo '+(count+1)+' de '+files.length+': '+row.title;
-   const json={'Content-Type':'application/json',Prefer:'return=minimal'};
-   await catalogRequest(session,'/rest/v1/j40_tracks',{method:'POST',headers:json,body:JSON.stringify(row)});
-   await catalogRequest(session,'/storage/v1/object/j40-private/'+j40TrackPath(row),{method:'POST',headers:{'Content-Type':format==='mp3'?'audio/mpeg':'audio/wav','x-upsert':'false'},body:file});
-   await catalogRequest(session,'/rest/v1/j40_tracks?id=eq.'+row.id,{method:'PATCH',headers:{...json,Prefer:'return=representation'},body:JSON.stringify({ready:true})}).then(async r=>{const rows=await r.json();if(!Array.isArray(rows)||rows.length!==1||!rows[0].ready)throw Error('No se confirmó el registro del audio.');});
-   count++;
-  }
-  if(onlineSession===session)status.textContent=count+' archivo(s) subidos correctamente.';
- }catch(error){if(onlineSession===session)status.textContent='Se completaron '+count+' de '+files.length+'. '+error.message+' Revisa el catálogo antes de reintentar; las cargas incompletas se pueden eliminar.'}
- finally{if(onlineSession===session){$('onlineFiles').value='';setCatalogBusy(false);await loadOnlineCatalog()}else setCatalogBusy(false)}
-};
+ try{for(const file of files){
+ ensureOnlineSession(session);const format=file.name.split('.').pop().toLowerCase(),row={id:crypto.randomUUID(),genre:cur.g.name,project:cur.p.name,album:cur.a.name,title:file.name.replace(/\.[^.]+$/,'').trim().slice(0,200)||'Sin t\u00edtulo',format,size_bytes:file.size,ready:false,slot:available[count]};
+ status.textContent='Subiendo '+(count+1)+' de '+files.length+': '+row.title;
+ const json={'Content-Type':'application/json',Prefer:'return=minimal'};
+ await catalogRequest(session,'/rest/v1/j40_tracks',{method:'POST',headers:json,body:JSON.stringify(row)});
+ await catalogRequest(session,'/storage/v1/object/j40-private/'+j40TrackPath(row),{method:'POST',headers:{'Content-Type':format==='mp3'?'audio/mpeg':'audio/wav','x-upsert':'false'},body:file});
+ const r=await catalogRequest(session,'/rest/v1/j40_tracks?id=eq.'+row.id,{method:'PATCH',headers:{...json,Prefer:'return=representation'},body:JSON.stringify({ready:true})});const saved=await r.json();if(saved.length!==1||!saved[0].ready)throw Error('No se confirm\u00f3 el registro.');
+ count++
+ }if(onlineSession===session)status.textContent=count+' canci\u00f3n(es) cargadas.';
+ }catch(error){if(onlineSession===session)status.textContent='Se completaron '+count+' de '+files.length+'. '+error.message+' Elimina cualquier carga incompleta antes de reintentar.'}
+ finally{$('onlineFiles').value='';$('onlineFolder').value='';setCatalogBusy(false);if(onlineSession===session)await loadOnlineCatalog()}
+}
 async function removeOnlineTrack(row){
- if(onlineCatalogBusy||!confirm('Eliminar permanentemente del catálogo y del almacenamiento: '+row.title+'?'))return;
- let session;try{session=onlineAdminSession()}catch{return}
- setCatalogBusy(true);clearOnlineAudio();
- try{
-  const json={'Content-Type':'application/json'};
-  await catalogRequest(session,'/storage/v1/object/j40-private',{method:'DELETE',headers:json,body:JSON.stringify({prefixes:[j40TrackPath(row)]})});
-  const r=await catalogRequest(session,'/rest/v1/j40_tracks?id=eq.'+row.id,{method:'DELETE',headers:{Prefer:'return=representation'}});
-  const removed=await r.json();if(!Array.isArray(removed)||removed.length!==1)throw Error('No se confirmó la eliminación del registro.');
-  if(onlineSession===session)$('onlineUploadStatus').textContent='Canción eliminada.';
- }catch(error){if(onlineSession===session)$('onlineUploadStatus').textContent='No se completó la eliminación. '+error.message}
+ if(onlineCatalogBusy||!confirm('Eliminar permanentemente la canci\u00f3n '+row.title+'?'))return;
+ let session;try{session=onlineAdminSession()}catch{return}setCatalogBusy(true);clearOnlineAudio();
+ try{await catalogRequest(session,'/storage/v1/object/j40-private',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({prefixes:[j40TrackPath(row)]})});
+ const r=await catalogRequest(session,'/rest/v1/j40_tracks?id=eq.'+row.id,{method:'DELETE',headers:{Prefer:'return=representation'}});if((await r.json()).length!==1)throw Error('No se confirm\u00f3 la eliminaci\u00f3n.');if(onlineSession===session)$('onlineUploadStatus').textContent='Canci\u00f3n eliminada.';
+ }catch(error){if(onlineSession===session)$('onlineUploadStatus').textContent=error.message}
  finally{setCatalogBusy(false);if(onlineSession===session)await loadOnlineCatalog()}
 }
-function openOnlineCatalog(role){
- $('onlineAdminPanel').hidden=role!=='admin';$('onlineAccessPanel').hidden=role==='admin';
- if(role==='admin')loadOnlineCatalog();
-}
-
+$('onlineCoverButton').onclick=()=>{if(!onlineCatalogBusy)$('onlineCoverFile').click()};
+$('onlineCoverFile').onchange=async()=>{const file=$('onlineCoverFile').files[0],cur=onlineCurrent();$('onlineCoverFile').value='';if(!cur||!file||onlineCatalogBusy)return;let session;try{session=onlineAdminSession()}catch{return}
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>1000000){$('onlineUploadStatus').textContent='Usa una imagen JPEG, PNG o WebP de hasta 1 MB.';return}
+ setCatalogBusy(true);try{const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});ensureOnlineSession(session);
+ const next=JSON.parse(JSON.stringify(onlineLayout));next[onlineGenreIndex].projects[onlineProjectIndex].albums[onlineAlbumIndex].cover=dataUrl;
+ const r=await catalogRequest(session,'/rest/v1/j40_layout?id=eq.1',{method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({catalog:next})});if((await r.json()).length!==1)throw Error('No se confirm\u00f3 la portada.');onlineLayout=next;$('onlineUploadStatus').textContent='Portada guardada.';
+ }catch(error){if(onlineSession===session)$('onlineUploadStatus').textContent='No se guard\u00f3 la portada. '+error.message}finally{setCatalogBusy(false);if(onlineSession===session)renderOnlineCatalog()}};
+function openOnlineCatalog(role){$('onlineAdminPanel').hidden=role!=='admin';$('onlineAccessPanel').hidden=role==='admin';if(role==='admin')loadOnlineCatalog()}
 async function onlineSignOut(message=''){
  const token=onlineSession?.token;onlineSession=null;clearTimeout(onlineExpiryTimer);onlineExpiryTimer=null;
  clearOnlineCatalog();$('onlineAccessPanel').hidden=false;setOnlineMode(false);$('onlineRoleTitle').textContent='Acceso autorizado';$('onlineRoleMessage').textContent='';

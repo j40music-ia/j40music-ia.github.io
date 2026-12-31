@@ -152,6 +152,7 @@
 .online-access-panel h2{color:var(--gold);margin:0 0 16px}.online-access-panel p{color:#c5bcad}
 #onlineEmail[hidden],#onlineMode[hidden]{display:none!important}
 #onlineMode{margin-top:10px}
+.online-tools{border:1px solid var(--line);padding:16px;margin:14px 0}.online-tools h2{color:var(--gold);font-size:23px;margin-bottom:10px}.online-edit-row{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.online-edit-row strong{display:block;font-weight:normal}.online-edit-row .actions{justify-content:flex-end}.online-track-tools{display:flex;gap:2px;flex-wrap:wrap;align-items:center}.online-track-tools button{font-size:15px;padding:5px;color:var(--gold)}@media(max-width:650px){.online-edit-row{grid-template-columns:1fr}.online-edit-row .actions{justify-content:flex-start}}
 .online-admin-layout{grid-template-columns:minmax(245px,30%) minmax(0,1fr)}
 .online-admin-layout .panel{min-width:0}
 .online-track{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
@@ -163,17 +164,17 @@
 @media(max-width:650px){.online-access-panel{padding:24px;margin:30px 0}}
 </style></head><body>
 <div id="localbar" class="localbar hidden"><span>Vista de trabajo local · No publicar este archivo directamente</span><div class="local-actions"><button id="visualNav">Editar portada</button><button id="builderNav">Diseñar página</button><button id="adminNav">Administrar catálogo ⚙</button></div></div>
-<header><button class="brand" data-view="home" aria-label="Inicio J40"><span id="headerWordmark">J40</span><img id="headerLogo" class="header-logo" alt="J40" hidden=""></button><nav><button data-view="home" class="">Inicio</button><button id="navComps">Composiciones</button><button data-view="about">Sobre el autor</button><button data-view="contact">Contacto</button></nav></header>
+<header><button class="brand" data-view="home" aria-label="Inicio J40"><span id="headerWordmark">J40</span><img id="headerLogo" class="header-logo" alt="J40" hidden=""></button><nav><button data-view="home" class="">Inicio</button><button id="navComps">Composiciones</button><button data-view="about">Sobre el autor</button><button data-view="contact">Contacto</button><button id="onlineGlobalEdit" hidden>Editor</button></nav></header>
 <section id="home" class="screen active"><div class="hero"><img id="heroImg" alt="Retrato J40" hidden="" style="inset: 50% auto auto 50%; width: 100%; height: 100%; transform: translate(-50%, -50%);"><img id="heroLogo" class="season-logo" alt="Logo J40" style="left: 33.4348%; top: 53.2658%; width: 40.5078%; height: auto; opacity: 1; z-index: 2;"><div id="heroExtras" class="extra-layers"></div><div class="copy no-image with-wordmark" id="copy"><div class="hero-brand">J40</div><p>Autor y compositor</p><div class="drop" id="drop"><button id="explore" class="outline" aria-expanded="false">Explorar composiciones</button><div class="menu"><button data-view="public"><span class="gold">♫</span>Público</button><button data-view="gate"><span class="gold">♙</span>Privado 🔒</button></div></div></div></div><div class="home-builder" id="homeBlocks"></div></section>
 <section id="gate" class="screen"><div class="hero gate"><img id="gateImg" class="hero-photo" alt="" hidden="" style="inset: 50% auto auto 50%; width: 100%; height: 100%; transform: translate(-50%, -50%);"><form id="gateForm" class="gate-form"><span class="gold" style="font-size:30px">🔒</span><h1>Ideas para la canción terminada</h1><p>Acceso reservado a personas autorizadas.</p><input id="onlineEmail" class="field" type="email" placeholder="Correo electr&#243;nico" autocomplete="username" aria-label="Correo electr&#243;nico" hidden><input id="password" class="field" type="password" placeholder="Contraseña de acceso" autocomplete="current-password" aria-label="Contraseña de acceso"><button class="outline">Acceder</button><p id="gateMessage" class="notice"></p><button type="button" id="onlineMode" class="back" hidden aria-pressed="false">Acceso de administrador</button><button type="button" class="back" data-view="home">Volver a composiciones</button><button type="button" id="preview" class="small hidden">Vista previa local del catálogo privado</button></form></div></section>
-<section id="onlinePrivate" class="screen catalog"><div class="titlebar"><h1>Ideas para la canci&#243;n terminada</h1><button id="onlineLogout" class="back">Cerrar sesi&#243;n</button></div><div id="onlineAccessPanel" class="online-access-panel"><h2 id="onlineRoleTitle">Acceso autorizado</h2><p id="onlineRoleMessage"></p><p>El cat&#225;logo musical en l&#237;nea est&#225; en preparaci&#243;n.</p><button type="button" class="outline" data-view="home">Volver al inicio</button></div><div id="onlineAdminPanel" hidden>
+<section id="onlinePrivate" class="screen catalog"><div class="titlebar"><h1>Ideas para la canci&#243;n terminada</h1><div class="actions"><button id="onlineEditToggle" class="small" hidden>Editar p&aacute;gina</button><button id="onlineLogout" class="back">Cerrar sesi&#243;n</button></div></div><div id="onlineAccessPanel" class="online-access-panel"><h2 id="onlineRoleTitle">Acceso autorizado</h2><p id="onlineRoleMessage"></p><p>El cat&#225;logo musical en l&#237;nea est&#225; en preparaci&#243;n.</p><button type="button" class="outline" data-view="home">Volver al inicio</button></div><div id="onlineAdminPanel" hidden><p id="onlineModeTitle" class="gold" hidden>Modo editor &middot; Administrador J40</p><div id="onlineStructureTools" class="online-tools" hidden></div>
 <div id="onlineGenres" class="genres"></div>
 <div class="cols"><aside id="onlineAlbums" class="albums"></aside>
 <div class="tracks-col"><h2 id="onlineAlbumTitle"></h2><p id="onlineAlbumArtist" class="subtitle"></p>
-<div class="upload-bar"><button id="onlineAddFiles" type="button" class="small">+ A&ntilde;adir audios</button><button id="onlineFolderButton" type="button" class="small">Importar carpeta</button><button id="onlineReload" type="button" class="small">Actualizar</button></div>
+<div id="onlineEditActions" class="upload-bar" hidden><button id="onlineAddFiles" type="button" class="small">+ A&ntilde;adir audios</button><button id="onlineFolderButton" type="button" class="small">Importar carpeta</button><button id="onlineReload" type="button" class="small">Actualizar</button></div>
 <input id="onlineFiles" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav" multiple hidden><input id="onlineFolder" type="file" webkitdirectory multiple hidden>
 <p id="onlineUploadStatus" class="import-status" role="status"></p><div id="onlineTrackList"></div></div>
-<div id="onlinePlayer" class="player"><div id="onlineCover" class="cover"></div><button type="button" id="onlineCoverButton" class="small">Agregar portada</button><input id="onlineCoverFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<div id="onlinePlayer" class="player"><div id="onlineCover" class="cover"></div><button type="button" id="onlineCoverButton" class="small" hidden>Agregar portada</button><button type="button" id="onlineCoverRemove" class="small" hidden>Quitar portada</button><input id="onlineCoverFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
 <h3 id="onlineAudioTitle">Selecciona una canci&oacute;n</h3><p id="onlineAudioArtist"></p>
 <audio id="onlineAudio" preload="none" hidden></audio>
 <input id="onlineSeek" type="range" min="0" max="1000" value="0" aria-label="Progreso de reproducci&oacute;n" disabled>
@@ -266,7 +267,7 @@ function onlineCurrent(){const g=onlineLayout[onlineGenreIndex],p=g?.projects[on
 function albumRows(cur=onlineCurrent()){return cur?onlineRows.filter(r=>r.genre===cur.g.name&&r.project===cur.p.name&&r.album===cur.a.name).sort((a,b)=>(a.slot??999)-(b.slot??999)||a.created_at.localeCompare(b.created_at)):[]}
 function occupiedSlots(cur=onlineCurrent()){const result=new Map(),rows=albumRows(cur);for(const row of rows)if(row.slot!=null)result.set(row.slot,row);for(const row of rows)if(row.slot==null){let n=1;while(result.has(n))n++;result.set(n,row)}return result}
 function clearOnlineAudio(){onlineAudioRequest++;const audio=$('onlineAudio');audio.pause();audio.removeAttribute('src');audio.load();if(onlineAudioUrl)URL.revokeObjectURL(onlineAudioUrl);onlineAudioUrl=null;onlineSelected=null;updateOnlinePlayer()}
-function clearOnlineCatalog(){onlineLayout=[];onlineRows=[];onlineGenreIndex=onlineProjectIndex=onlineAlbumIndex=0;clearOnlineAudio();$('onlineAlbumTitle').textContent='';$('onlineAlbumArtist').textContent='';$('onlineAdminPanel').hidden=true;for(const id of ['onlineGenres','onlineAlbums','onlineTrackList','onlineCover'])$(id).replaceChildren();for(const id of ['onlineFiles','onlineFolder','onlineCoverFile'])$(id).value='';$('onlineUploadStatus').textContent='';$('onlineCatalogStatus').textContent=''}
+function clearOnlineCatalog(){onlineLayout=[];onlineRows=[];onlineGenreIndex=onlineProjectIndex=onlineAlbumIndex=0;clearOnlineAudio();$('onlineAlbumTitle').textContent='';$('onlineAlbumArtist').textContent='';$('onlineAdminPanel').hidden=true;for(const id of ['onlineGenres','onlineAlbums','onlineTrackList','onlineCover','onlineStructureTools'])$(id).replaceChildren();for(const id of ['onlineFiles','onlineFolder','onlineCoverFile'])$(id).value='';$('onlineUploadStatus').textContent='';$('onlineCatalogStatus').textContent=''}
 function setCatalogBusy(value){onlineCatalogBusy=value;for(const id of ['onlineAddFiles','onlineFolderButton','onlineReload','onlineCoverButton'])$(id).disabled=value;for(const b of $('onlineTrackList').querySelectorAll('button'))b.disabled=value}
 function updateOnlinePlayer(){
  const audio=$('onlineAudio'),row=onlineSelected,cur=onlineCurrent(),duration=Number.isFinite(audio.duration)?audio.duration:0;
@@ -277,18 +278,41 @@ function updateOnlinePlayer(){
  const ready=albumRows().filter(r=>r.ready),index=ready.findIndex(r=>r.id===row?.id);$('onlinePrev').disabled=index<=0;$('onlineNext').disabled=index<0||index>=ready.length-1;
 }
 function renderOnlineCatalog(){
+ onlineModeControls();onlineClampSelection();renderOnlineStructureTools();
  const genres=$('onlineGenres'),albums=$('onlineAlbums'),tracks=$('onlineTrackList'),cover=$('onlineCover');genres.replaceChildren();albums.replaceChildren();tracks.replaceChildren();cover.replaceChildren();
  onlineLayout.forEach((g,i)=>{if(i)genres.append(el('span','','\u00b7'));genres.append(button(g.name,()=>{if(onlineCatalogBusy)return;clearOnlineAudio();onlineGenreIndex=i;onlineProjectIndex=onlineAlbumIndex=0;renderOnlineCatalog()},i===onlineGenreIndex?'active':''))});
- const genre=onlineLayout[onlineGenreIndex];genre?.projects.forEach((p,pi)=>{const block=el('div','project');block.append(el('h2','',p.name));p.albums.forEach((a,ai)=>block.append(button(a.name,()=>{if(onlineCatalogBusy)return;clearOnlineAudio();onlineProjectIndex=pi;onlineAlbumIndex=ai;renderOnlineCatalog()},pi===onlineProjectIndex&&ai===onlineAlbumIndex?'selected':'')));albums.append(block)});
+ const genre=onlineLayout[onlineGenreIndex];
+ if(onlineIsEditor()&&genre?.projects.length>1)albums.append(el('p','reorder-note','Ordenar proyectos con ↑ y ↓'));
+ genre?.projects.forEach((p,pi)=>{
+  const block=el('div','project'),head=el('div','project-head');head.append(el('h2','',p.name));
+  if(onlineIsEditor()&&genre.projects.length>1){const arrows=el('div','sort-control');for(const d of [-1,1]){const b=button(d===-1?'↑':'↓',()=>moveOnlineProject(pi,d));b.title=(d===-1?'Subir ':'Bajar ')+p.name;b.setAttribute('aria-label',b.title);b.disabled=onlineCatalogBusy||pi+d<0||pi+d>=genre.projects.length;arrows.append(b)}head.append(arrows)}
+  block.append(head);
+  p.albums.forEach((a,ai)=>block.append(button(a.name,()=>{if(onlineCatalogBusy)return;clearOnlineAudio();onlineProjectIndex=pi;onlineAlbumIndex=ai;renderOnlineCatalog()},pi===onlineProjectIndex&&ai===onlineAlbumIndex?'selected':'')));albums.append(block)
+ });
  const cur=onlineCurrent();$('onlineAlbumTitle').textContent=cur?.a.name||'Sin \u00e1lbumes';$('onlineAlbumArtist').textContent=cur?.p.name||'';
  if(cur){if(typeof cur.a.cover==='string'&&/^data:image\/(png|jpeg|webp);base64,/.test(cur.a.cover)){const img=el('img');img.alt=cur.a.name;img.src=cur.a.cover;cover.append(img)}else cover.textContent=cur.a.name;$('onlineCoverButton').textContent=cur.a.cover?'Cambiar portada':'Agregar portada'}
- const slots=occupiedSlots(cur),max=Math.max(10,...slots.keys());
- for(let n=1;n<=max&&cur;n++){const row=slots.get(n),wrap=el('div','track-wrap'),b=el('button','track-row'+(!row?' slot':'')+(row?.id===onlineSelected?.id&&row?' selected':''));b.type='button';
+ const slots=occupiedSlots(cur),max=Math.max(10,...slots.keys());$('onlineCoverRemove').hidden=!onlineIsEditor()||!cur?.a.cover;
+ for(let n=1;n<=max&&cur;n++){const row=slots.get(n);if(!onlineIsEditor()&&!row?.ready)continue;const wrap=el('div','track-wrap'),b=el('button','track-row'+(!row?' slot':'')+(row?.id===onlineSelected?.id&&row?' selected':''));b.type='button';
  b.append(el('span','',String(n).padStart(2,'0')),el('span','',row?(row.title+(row.ready?'':' (carga incompleta)')):'Espacio disponible'),el('span','round',row?(row.ready?'\u25b6':'!'):'+'));
- b.onclick=()=>{if(onlineCatalogBusy)return;if(row?.ready)playOnlineTrack(row);else if(!row){onlineTargetSlot=n;$('onlineFiles').click()}};
- wrap.append(b);if(row){const del=button('\u00d7',()=>removeOnlineTrack(row),'edit-track');del.title='Eliminar '+row.title;del.setAttribute('aria-label',del.title);wrap.append(del)}tracks.append(wrap)}
- for(const id of ['onlineAddFiles','onlineFolderButton','onlineCoverButton'])$(id).disabled=!cur||onlineCatalogBusy;
+ b.onclick=()=>{if(onlineCatalogBusy)return;if(row?.ready)playOnlineTrack(row);else if(!row&&onlineIsEditor()){onlineTargetSlot=n;$('onlineFiles').click()}};
+ wrap.append(b);if(row&&onlineIsEditor()){const tools=el('div','online-track-tools');for(const [label,action,name] of [['✎',()=>editOnlineTrackTitle(row),'Editar título'],['↻',()=>replaceOnlineTrack(row),'Cambiar audio'],['↑',()=>moveOnlineTrack(row,n-1),'Subir canción'],['↓',()=>moveOnlineTrack(row,n+1),'Bajar canción'],['×',()=>removeOnlineTrack(row),'Eliminar canción']]){const ctrl=button(label,action);ctrl.title=name;ctrl.setAttribute('aria-label',name);ctrl.disabled=onlineCatalogBusy||(label==='↑'&&n<=1)||(label==='↓'&&n>=10);tools.append(ctrl)}wrap.append(tools)}tracks.append(wrap)}
+ if(!onlineIsEditor()&&!albumRows(cur).some(r=>r.ready))tracks.append(el('p','notice','Sin canciones disponibles todavía.'));for(const id of ['onlineAddFiles','onlineFolderButton','onlineCoverButton'])$(id).disabled=!cur||onlineCatalogBusy;
  updateOnlinePlayer();
+}
+async function moveOnlineProject(index,direction){
+ if(!onlineIsEditor()||onlineCatalogBusy)return;
+ let session;try{session=onlineAdminSession()}catch{return}
+ const genre=onlineLayout[onlineGenreIndex],target=index+direction;
+ if(!genre||![-1,1].includes(direction)||index<0||target<0||index>=genre.projects.length||target>=genre.projects.length)return;
+ const next=JSON.parse(JSON.stringify(onlineLayout)),projects=next[onlineGenreIndex].projects;
+ [projects[index],projects[target]]=[projects[target],projects[index]];
+ const newIndex=onlineProjectIndex===index?target:onlineProjectIndex===target?index:onlineProjectIndex;
+ setCatalogBusy(true);
+ try{
+  onlineLayout=await saveOnlineLayout(session,next,'order');onlineProjectIndex=newIndex;
+  $('onlineUploadStatus').textContent='Orden de proyectos guardado.';
+ }catch(error){if(onlineSession===session)$('onlineUploadStatus').textContent='No se pudo guardar el orden. '+error.message}
+ finally{setCatalogBusy(false);if(onlineSession===session)renderOnlineCatalog()}
 }
 async function loadOnlineCatalog(){
  let session;try{session=onlineAdminSession()}catch{return}const status=$('onlineCatalogStatus');status.textContent='Cargando cat\u00e1logo...';
@@ -315,7 +339,7 @@ $('onlineFolderButton').onclick=()=>{onlineTargetSlot=null;$('onlineFolder').cli
 $('onlineFiles').onchange=()=>uploadOnlineFiles([...$('onlineFiles').files],onlineTargetSlot);
 $('onlineFolder').onchange=()=>uploadOnlineFiles([...$('onlineFolder').files].filter(f=>/\.(mp3|wav)$/i.test(f.name)),null);
 async function uploadOnlineFiles(files,slot){
- if(onlineCatalogBusy)return;let session;try{session=onlineAdminSession()}catch{return}
+ if(!onlineIsEditor()||onlineCatalogBusy)return;let session;try{session=onlineAdminSession()}catch{return}
  const cur=onlineCurrent(),status=$('onlineUploadStatus');if(!cur||!files.length)return;
  if(files.some(f=>!(/\.(mp3|wav)$/i.test(f.name))||f.size<1||f.size>50000000)){status.textContent='Selecciona MP3 o WAV de hasta 50 MB.';return}
  const used=occupiedSlots(cur),starts=slot??1,available=Array.from({length:10},(_,i)=>i+1).filter(n=>n>=starts&&!used.has(n));
@@ -335,7 +359,7 @@ async function uploadOnlineFiles(files,slot){
  finally{$('onlineFiles').value='';$('onlineFolder').value='';setCatalogBusy(false);if(onlineSession===session)await loadOnlineCatalog()}
 }
 async function removeOnlineTrack(row){
- if(onlineCatalogBusy||!confirm('Eliminar permanentemente la canci\u00f3n '+row.title+'?'))return;
+ if(!onlineIsEditor()||onlineCatalogBusy||!confirm('Eliminar permanentemente la canci\u00f3n '+row.title+'?'))return;
  let session;try{session=onlineAdminSession()}catch{return}setCatalogBusy(true);clearOnlineAudio();
  try{await catalogRequest(session,'/storage/v1/object/j40-private',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({prefixes:[j40TrackPath(row)]})});
  const r=await catalogRequest(session,'/rest/v1/j40_tracks?id=eq.'+row.id,{method:'DELETE',headers:{Prefer:'return=representation'}});if((await r.json()).length!==1)throw Error('No se confirm\u00f3 la eliminaci\u00f3n.');if(onlineSession===session)$('onlineUploadStatus').textContent='Canci\u00f3n eliminada.';
@@ -343,16 +367,94 @@ async function removeOnlineTrack(row){
  finally{setCatalogBusy(false);if(onlineSession===session)await loadOnlineCatalog()}
 }
 $('onlineCoverButton').onclick=()=>{if(!onlineCatalogBusy)$('onlineCoverFile').click()};
-$('onlineCoverFile').onchange=async()=>{const file=$('onlineCoverFile').files[0],cur=onlineCurrent();$('onlineCoverFile').value='';if(!cur||!file||onlineCatalogBusy)return;let session;try{session=onlineAdminSession()}catch{return}
+$('onlineCoverFile').onchange=async()=>{const file=$('onlineCoverFile').files[0],cur=onlineCurrent();$('onlineCoverFile').value='';if(!onlineIsEditor()||!cur||!file||onlineCatalogBusy)return;let session;try{session=onlineAdminSession()}catch{return}
  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>1000000){$('onlineUploadStatus').textContent='Usa una imagen JPEG, PNG o WebP de hasta 1 MB.';return}
  setCatalogBusy(true);try{const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});ensureOnlineSession(session);
  const next=JSON.parse(JSON.stringify(onlineLayout));next[onlineGenreIndex].projects[onlineProjectIndex].albums[onlineAlbumIndex].cover=dataUrl;
- const r=await catalogRequest(session,'/rest/v1/j40_layout?id=eq.1',{method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({catalog:next})});if((await r.json()).length!==1)throw Error('No se confirm\u00f3 la portada.');onlineLayout=next;$('onlineUploadStatus').textContent='Portada guardada.';
+ onlineLayout=await saveOnlineLayout(session,next,'cover');$('onlineUploadStatus').textContent='Portada guardada.';
  }catch(error){if(onlineSession===session)$('onlineUploadStatus').textContent='No se guard\u00f3 la portada. '+error.message}finally{setCatalogBusy(false);if(onlineSession===session)renderOnlineCatalog()}};
-function openOnlineCatalog(role){$('onlineAdminPanel').hidden=role!=='admin';$('onlineAccessPanel').hidden=role==='admin';if(role==='admin')loadOnlineCatalog()}
+
+let onlineEditing=false;
+function onlineIsEditor(){return onlineEditing&&onlineSession?.role==='admin'}
+function onlineModeControls(){
+ const admin=onlineSession?.role==='admin';
+ $('onlineGlobalEdit').hidden=!admin;$('onlineEditToggle').hidden=!admin;$('onlineStructureTools').hidden=!onlineIsEditor();$('onlineEditActions').hidden=!onlineIsEditor();$('onlineUploadStatus').hidden=!onlineIsEditor();$('onlineCoverButton').hidden=!onlineIsEditor();$('onlineCoverRemove').hidden=!onlineIsEditor();
+ $('onlineEditToggle').textContent=onlineEditing?'Ver p\u00e1gina final':'Editar p\u00e1gina';$('onlineGlobalEdit').textContent=onlineEditing?'Ver p\u00e1gina final':'Editor';$('onlineModeTitle').hidden=!onlineIsEditor();
+}
+function setOnlineEditing(value){if(onlineSession?.role!=='admin'||onlineCatalogBusy)return;onlineEditing=!!value;onlineModeControls();renderOnlineCatalog()}
+$('onlineEditToggle').onclick=()=>setOnlineEditing(!onlineEditing);
+$('onlineGlobalEdit').onclick=()=>{if(onlineSession?.role==='admin'){show('onlinePrivate');setOnlineEditing(!onlineEditing)}};
+function catalogSelection(level,layout=onlineLayout){
+ const g=layout[onlineGenreIndex],p=g?.projects[onlineProjectIndex],a=p?.albums[onlineAlbumIndex];
+ if(level==='genre')return {list:layout,index:onlineGenreIndex,target:g};
+ if(level==='project')return {list:g?.projects,index:onlineProjectIndex,target:p};
+ return {list:p?.albums,index:onlineAlbumIndex,target:a};
+}
+function onlineClampSelection(){onlineGenreIndex=Math.max(0,Math.min(onlineGenreIndex,onlineLayout.length-1));const g=onlineLayout[onlineGenreIndex];onlineProjectIndex=Math.max(0,Math.min(onlineProjectIndex,(g?.projects.length||0)-1));const p=g?.projects[onlineProjectIndex];onlineAlbumIndex=Math.max(0,Math.min(onlineAlbumIndex,(p?.albums.length||0)-1))}
+function renderOnlineStructureTools(){
+ const box=$('onlineStructureTools');box.replaceChildren();if(!onlineIsEditor())return;
+ const title=el('h2','','Editar cat\u00e1logo');box.append(title);
+ for(const [level,label] of [['genre','G\u00e9nero'],['project','Proyecto'],['album','\u00c1lbum']]){
+  const {list,index,target}=catalogSelection(level);if(!list)continue;
+  const row=el('div','online-edit-row'),name=el('div');name.append(el('span','notice',label),el('strong','',target?.name||'Sin '+label.toLowerCase()));
+  const actions=el('div','actions');actions.append(button('+ A\u00f1adir',()=>editOnlineStructure(level,'add'),'small'));
+  if(target){actions.append(button('Renombrar',()=>editOnlineStructure(level,'rename'),'small'),button('Eliminar',()=>editOnlineStructure(level,'remove'),'small'));for(const d of [-1,1]){const b=button(d===-1?'\u2191':'\u2193',()=>editOnlineStructure(level,'order',d),'small');b.disabled=index+d<0||index+d>=list.length;actions.append(b)}}
+  row.append(name,actions);box.append(row);
+ }
+}
+async function saveOnlineLayout(session,next,action='order',level='',old={},newName=null){
+ const r=await catalogRequest(session,'/rest/v1/rpc/j40_edit_layout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_previous:onlineLayout,p_catalog:next,p_action:action,p_level:level,p_genre:old.genre??null,p_project:old.project??null,p_album:old.album??null,p_new_name:newName})});
+ const saved=await r.json();ensureOnlineSession(session);if(!Array.isArray(saved))throw Error('No se confirm\u00f3 el cambio.');return saved;
+}
+async function editOnlineStructure(level,action,dir=0){
+ if(!onlineIsEditor()||onlineCatalogBusy)return;let session;try{session=onlineAdminSession()}catch{return}
+ const oldSelection=catalogSelection(level);if(!oldSelection.list||(!oldSelection.target&&action!=='add'))return;
+ const g=onlineLayout[onlineGenreIndex],p=g?.projects[onlineProjectIndex],a=p?.albums[onlineAlbumIndex],old={genre:g?.name,project:p?.name,album:a?.name};
+ const next=JSON.parse(JSON.stringify(onlineLayout)),{list,index,target}=catalogSelection(level,next);let newName=null,newIndex=index;
+ if(action==='add'||action==='rename'){
+  const value=prompt(action==='add'?'Escribe el nombre:':'Nuevo nombre:',action==='rename'?target.name:'');if(value===null)return;newName=value.trim();
+  if(!newName||newName.length>120){$('onlineUploadStatus').textContent='Escribe un nombre de 1 a 120 caracteres.';return}
+  if(list.some((x,i)=>x.name.toLocaleLowerCase('es')===newName.toLocaleLowerCase('es')&&(action==='add'||i!==index))){$('onlineUploadStatus').textContent='Ya existe un elemento con ese nombre.';return}
+  if(action==='rename'){if(newName===target.name)return;target.name=newName}else{list.push(level==='genre'?{name:newName,projects:[]}:level==='project'?{name:newName,albums:[]}:{name:newName,cover:null});newIndex=list.length-1}
+ }else if(action==='remove'){
+  const containsTracks=onlineRows.some(r=>r.genre===old.genre&&(level==='genre'||r.project===old.project)&&(level!=='album'||r.album===old.album));
+  if(containsTracks){$('onlineUploadStatus').textContent='Elimina primero las canciones de esta secci\u00f3n.';return}
+  if(!confirm('Eliminar '+target.name+' del cat\u00e1logo?'))return;list.splice(index,1);newIndex=Math.max(0,Math.min(index,list.length-1))
+ }else if(action==='order'){newIndex=index+dir;if(newIndex<0||newIndex>=list.length)return;[list[index],list[newIndex]]=[list[newIndex],list[index]]}else return;
+ setCatalogBusy(true);clearOnlineAudio();
+ try{
+  onlineLayout=await saveOnlineLayout(session,next,action,level,old,newName);
+  if(level==='genre'){onlineGenreIndex=newIndex;if(action!=='order'&&action!=='rename')onlineProjectIndex=onlineAlbumIndex=0}
+  if(level==='project'){onlineProjectIndex=newIndex;if(action!=='order'&&action!=='rename')onlineAlbumIndex=0}
+  if(level==='album')onlineAlbumIndex=newIndex;
+  onlineClampSelection();$('onlineUploadStatus').textContent='Cambios guardados.';
+ }catch(error){if(onlineSession===session)$('onlineUploadStatus').textContent='No se guardaron los cambios. '+error.message+' Actualiza el cat\u00e1logo antes de reintentar.'}
+ finally{setCatalogBusy(false);if(onlineSession===session)await loadOnlineCatalog()}
+}
+async function editOnlineTrackTitle(row){
+ if(!onlineIsEditor()||onlineCatalogBusy)return;let session;try{session=onlineAdminSession()}catch{return}
+ const value=prompt('T\u00edtulo de la canci\u00f3n:',row.title);if(value===null)return;const title=value.trim();if(!title||title.length>200||title===row.title)return;
+ setCatalogBusy(true);try{const r=await catalogRequest(session,'/rest/v1/j40_tracks?id=eq.'+row.id,{method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({title})});if((await r.json()).length!==1)throw Error('No se confirm\u00f3 el t\u00edtulo.');if(onlineSelected?.id===row.id)onlineSelected.title=title;$('onlineUploadStatus').textContent='T\u00edtulo guardado.'}catch(e){$('onlineUploadStatus').textContent=e.message}finally{setCatalogBusy(false);if(onlineSession===session)await loadOnlineCatalog()}
+}
+async function moveOnlineTrack(row,slot){
+ if(!onlineIsEditor()||onlineCatalogBusy||!row.slot||slot<1||slot>10)return;let session;try{session=onlineAdminSession()}catch{return}
+ setCatalogBusy(true);try{await catalogRequest(session,'/rest/v1/rpc/j40_move_track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_id:row.id,p_slot:slot})});$('onlineUploadStatus').textContent='Orden de canciones guardado.'}catch(e){$('onlineUploadStatus').textContent=e.message}finally{setCatalogBusy(false);if(onlineSession===session)await loadOnlineCatalog()}
+}
+function replaceOnlineTrack(row){
+ if(!onlineIsEditor()||onlineCatalogBusy||!row.ready)return;
+ const f=document.createElement('input');f.type='file';f.accept='.'+row.format;f.onchange=async()=>{
+  const file=f.files[0];if(!file||!onlineIsEditor()||onlineCatalogBusy)return;if(!file.name.toLowerCase().endsWith('.'+row.format)||file.size<1||file.size>50000000){$('onlineUploadStatus').textContent='Selecciona un archivo '+row.format.toUpperCase()+' de hasta 50 MB.';return}
+  if(!confirm('Reemplazar el audio de '+row.title+'?'))return;let session;try{session=onlineAdminSession()}catch{return}
+  setCatalogBusy(true);clearOnlineAudio();try{await catalogRequest(session,'/storage/v1/object/j40-private/'+j40TrackPath(row),{method:'POST',headers:{'Content-Type':row.format==='mp3'?'audio/mpeg':'audio/wav','x-upsert':'true'},body:file});
+  const r=await catalogRequest(session,'/rest/v1/j40_tracks?id=eq.'+row.id,{method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({size_bytes:file.size})});if((await r.json()).length!==1)throw Error('El audio se envi\u00f3, pero no se confirm\u00f3 su registro.');$('onlineUploadStatus').textContent='Audio reemplazado.'}catch(e){$('onlineUploadStatus').textContent=e.message}finally{setCatalogBusy(false);if(onlineSession===session)await loadOnlineCatalog()}
+ };f.click()
+}
+$('onlineCoverRemove').onclick=async()=>{if(!onlineIsEditor()||onlineCatalogBusy||!onlineCurrent()?.a.cover)return;let session;try{session=onlineAdminSession()}catch{return}if(!confirm('Quitar la portada de este \u00e1lbum?'))return;setCatalogBusy(true);try{const next=JSON.parse(JSON.stringify(onlineLayout));next[onlineGenreIndex].projects[onlineProjectIndex].albums[onlineAlbumIndex].cover=null;onlineLayout=await saveOnlineLayout(session,next,'cover');$('onlineUploadStatus').textContent='Portada eliminada.'}catch(e){$('onlineUploadStatus').textContent=e.message}finally{setCatalogBusy(false);if(onlineSession===session)renderOnlineCatalog()}};
+
+function openOnlineCatalog(role){onlineEditing=false;onlineModeControls();$('onlineAdminPanel').hidden=role!=='admin';$('onlineAccessPanel').hidden=role==='admin';if(role==='admin')loadOnlineCatalog()}
 async function onlineSignOut(message=''){
  const token=onlineSession?.token;onlineSession=null;clearTimeout(onlineExpiryTimer);onlineExpiryTimer=null;
- clearOnlineCatalog();$('onlineAccessPanel').hidden=false;setOnlineMode(false);$('onlineRoleTitle').textContent='Acceso autorizado';$('onlineRoleMessage').textContent='';
+ onlineEditing=false;onlineModeControls();clearOnlineCatalog();$('onlineAccessPanel').hidden=false;setOnlineMode(false);$('onlineRoleTitle').textContent='Acceso autorizado';$('onlineRoleMessage').textContent='';
  if(!local)show(message?'gate':'home');$('gateMessage').textContent=message;
  if(token)try{await onlineRequest('/auth/v1/logout?scope=local',{token})}catch{}
 }

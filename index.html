@@ -603,6 +603,15 @@ function catalogSelection(level,layout=onlineLayout){
 function onlineClampSelection(){onlineGenreIndex=Math.max(0,Math.min(onlineGenreIndex,onlineLayout.length-1));const g=onlineLayout[onlineGenreIndex];onlineProjectIndex=Math.max(0,Math.min(onlineProjectIndex,(g?.projects.length||0)-1));const p=g?.projects[onlineProjectIndex];onlineAlbumIndex=Math.max(0,Math.min(onlineAlbumIndex,(p?.albums.length||0)-1))}
 function renderOnlineStructureTools(){$('onlineStructureTools').replaceChildren();$('onlineStructureTools').hidden=true}
 async function saveOnlineLayout(session,next,action='order',level='',old={},newName=null){
+ if(action==='cover'){
+  const cur=onlineCurrent(),target=next[onlineGenreIndex]?.projects[onlineProjectIndex]?.albums[onlineAlbumIndex];
+  if(!cur||!target||target.name!==cur.a.name)throw Error('El álbum seleccionado cambió. Actualiza y vuelve a intentar.');
+  const body={p_genre:cur.g.name,p_project:cur.p.name,p_album:cur.a.name,p_expected_cover:cur.a.cover??null,p_cover:target.cover??null};
+  const r=await catalogRequest(session,'/rest/v1/rpc/j40_save_album_cover',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(await r.json()!==true)throw Error('No se confirmó el guardado de la portada.');
+  ensureOnlineSession(session);return next;
+ }
+
  const r=await catalogRequest(session,'/rest/v1/rpc/j40_edit_layout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_previous:onlineLayout,p_catalog:next,p_action:action,p_level:level,p_genre:old.genre??null,p_project:old.project??null,p_album:old.album??null,p_new_name:newName})});
  const saved=await r.json();ensureOnlineSession(session);if(!Array.isArray(saved))throw Error('No se confirm\u00f3 el cambio.');return saved;
 }

@@ -249,12 +249,58 @@ header nav button{font-family:Georgia,'Times New Roman',serif;font-size:clamp(14
 .site-live #contact .contact-card{grid-template-columns:1fr}
 }
 
+/* Catálogo público: lista única de voz y guitarra, independiente del privado. */
+#publicOnline[hidden],#publicLocal[hidden],#publicEditorActions[hidden],#publicEditToggle[hidden],#publicManageShortcut[hidden],#publicSignOut[hidden]{display:none!important}
+#publicOnline .guitar-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(25px,4vw,64px);align-items:start}
+#publicOnline .guitar-list-col{min-width:0}
+#publicOnline h1{font-size:clamp(33px,4vw,56px);line-height:1.15;margin:0 0 10px}
+#publicOnline .guitar-subtitle{font:italic clamp(17px,1.65vw,23px) Georgia,serif;margin:0 0 27px;color:#eee9e0}
+#publicOnline .guitar-search{width:100%;max-width:100%;background:#080808;border:1px solid #655942;border-radius:5px;font:italic 16px Georgia,serif;padding:12px 15px;color:#eee9e0;margin:0 0 16px}
+#publicOnline .guitar-search:focus{outline:1px solid var(--gold)}
+#publicOnline .guitar-list{max-height:max(220px,calc(100vh - 335px));overflow-y:auto;scrollbar-width:thin;scrollbar-color:#554737 #0b0a08;padding-right:5px}
+#publicOnline .guitar-row{display:flex;align-items:center;gap:4px;border-bottom:1px solid #504534;min-height:47px}
+#publicOnline .guitar-row.active{background:linear-gradient(90deg,#302616,#18130a)}
+#publicOnline .guitar-row-main{display:grid;grid-template-columns:35px minmax(0,1fr) 34px 49px;align-items:center;gap:10px;flex:1;min-width:0;text-align:left;padding:10px 8px;font:clamp(16px,1.5vw,21px) Georgia,serif;color:#eee9e0}
+#publicOnline .guitar-row-main .guitar-num{color:#d8c8a8;font-size:16px}
+#publicOnline .guitar-row-main .guitar-title{overflow-wrap:anywhere}
+#publicOnline .guitar-round{display:grid;place-items:center;border:1px solid #c4a56f;color:#d8ba7c;border-radius:50%;width:29px;height:29px;font-size:14px}
+#publicOnline .guitar-duration{text-align:right;font-size:14px;color:#d8c8a8}
+#publicOnline .guitar-admin-tools{display:flex;gap:2px;align-items:center;flex:none}
+#publicOnline .guitar-admin-tools button{padding:6px 4px;font-size:14px;color:var(--gold)}
+#publicOnline .guitar-player{border:0;padding:0;text-align:center;position:sticky;top:18px;min-width:0}
+#publicOnline .guitar-portrait{height:clamp(190px,calc(100vh - 315px),420px);position:relative;overflow:hidden;background:#000}
+#publicOnline .guitar-portrait img{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-80%);object-fit:contain}
+#publicOnline #publicSongTitle{font:clamp(24px,2.6vw,38px)/1.2 Georgia,serif;margin:10px 0 6px;color:#f3ecdf;overflow-wrap:anywhere}
+#publicOnline #publicSongArtist{font:italic clamp(16px,1.6vw,21px) Georgia,serif;color:#d9cab3;margin:0 0 22px}
+#publicOnline .guitar-progress{display:grid;grid-template-columns:45px 1fr 45px;gap:8px;align-items:center;font-size:13px;color:#f0e2cd}
+#publicOnline input[type=range]{width:100%;accent-color:#c6a66b;cursor:pointer;margin:0}
+#publicOnline .guitar-controls{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:20px;color:#eee9e0}
+#publicOnline .guitar-controls button{font-size:22px;color:#eee9e0;padding:7px}
+#publicOnline #publicPlay{width:55px;height:55px;border:1px solid #d7b678;border-radius:50%;font-size:24px;color:#d7b678}
+#publicOnline .guitar-volume{border-left:1px solid #524637;padding-left:16px;display:flex;align-items:center;gap:10px;width:min(150px,28%);font-size:18px}
+#publicOnline .guitar-admin-header{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin:0 0 12px}
+#publicOnline .guitar-admin-header:has(button[hidden]+button[hidden]){margin:0}
+#publicEditorActions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+#publicEditorActions button{border:1px solid var(--line);color:var(--gold);padding:10px 13px}
+#publicOnline #publicSongStatus{font-size:14px;line-height:1.45;margin:8px 0;color:#c9ad7e}
+#publicOnline #publicSongStatus:empty{display:none}
+#publicOnline .guitar-empty{color:#9f927c;padding:22px 8px;font-size:16px}
+@media(max-width:850px){
+ #publicOnline .guitar-grid{grid-template-columns:1fr;gap:25px}
+ #publicOnline .guitar-list{max-height:440px}
+ #publicOnline .guitar-player{position:relative;top:auto}
+ #publicOnline .guitar-portrait{height:270px}
+ #publicOnline .guitar-row-main{grid-template-columns:28px minmax(0,1fr) 29px 38px;gap:7px;padding:9px 2px;font-size:17px}
+ #publicOnline .guitar-admin-tools button{padding:5px 3px;font-size:13px}
+ #publicOnline .guitar-controls{gap:18px}
+}
+
 </style></head><body>
 <div id="localbar" class="localbar hidden"><span>Vista de trabajo local · No publicar este archivo directamente</span><div class="local-actions"><button id="visualNav">Editar portada</button><button id="builderNav">Diseñar página</button><button id="adminNav">Administrar catálogo ⚙</button></div></div>
 <header><button class="brand" data-view="home" aria-label="Inicio J40"><span id="headerWordmark">J40</span><img id="headerLogo" class="header-logo" alt="J40" hidden=""></button><nav><button data-view="home" class="">Inicio</button><button id="navComps">Composiciones</button><button data-view="about">Sobre el autor</button><button data-view="contact">Contacto</button><button id="onlineGlobalEdit" hidden>Editor</button><button id="siteDesignOpen" hidden>Diseñar sitio</button></nav></header>
 <section id="home" class="screen active"><div class="hero"><img id="heroImg" alt="Retrato J40" hidden="" style="inset: 50% auto auto 50%; width: 100%; height: 100%; transform: translate(-50%, -50%);"><img id="heroLogo" class="season-logo" alt="Logo J40" style="left: 33.4348%; top: 53.2658%; width: 40.5078%; height: auto; opacity: 1; z-index: 2;"><img id="siteHomePortrait" class="site-hero-photo" alt="" hidden><img id="siteHomeBack" class="site-hero-photo" alt="" hidden><div id="heroExtras" class="extra-layers"></div><div class="copy no-image with-wordmark" id="copy"><img id="officialHeroLogo" alt="J40" hidden><div class="hero-brand">J40</div><p>Autor y compositor</p><div class="drop" id="drop"><button id="explore" class="outline" aria-expanded="false">Explorar composiciones</button><div class="menu"><button data-view="public"><span class="gold">♫</span>Público</button><button data-view="gate"><span class="gold">♙</span>Privado 🔒</button></div></div></div></div><div class="home-builder" id="homeBlocks"></div></section>
 <section id="gate" class="screen"><div class="hero gate"><img id="gateImg" class="hero-photo" alt="" hidden="" style="inset: 50% auto auto 50%; width: 100%; height: 100%; transform: translate(-50%, -50%);"><form id="gateForm" class="gate-form"><span class="gold" style="font-size:30px">🔒</span><h1>Ideas para la canción terminada</h1><p>Acceso reservado a personas autorizadas.</p><input id="onlineEmail" class="field" type="email" placeholder="Correo electr&#243;nico" autocomplete="username" aria-label="Correo electr&#243;nico" hidden><input id="password" class="field" type="password" placeholder="Contraseña de acceso" autocomplete="current-password" aria-label="Contraseña de acceso"><button class="outline">Acceder</button><p id="gateMessage" class="notice"></p><button type="button" id="onlineMode" class="back" hidden aria-pressed="false">Acceso de administrador</button><button type="button" class="back" data-view="home">Volver a composiciones</button><button type="button" id="preview" class="small hidden">Vista previa local del catálogo privado</button></form></div></section>
-<section id="onlinePrivate" class="screen catalog"><div class="titlebar"><h1>Ideas para la canci&#243;n terminada</h1><div class="actions"><button id="onlineEditToggle" class="small" hidden>Editar p&aacute;gina</button><button id="onlineLogout" class="back">Cerrar sesi&#243;n</button></div></div><div id="onlineAccessPanel" class="online-access-panel"><h2 id="onlineRoleTitle">Acceso autorizado</h2><p id="onlineRoleMessage"></p><p>El cat&#225;logo musical en l&#237;nea est&#225; en preparaci&#243;n.</p><button type="button" class="outline" data-view="home">Volver al inicio</button></div><div id="onlineAdminPanel" hidden><p id="onlineModeTitle" class="gold" hidden>Modo editor &middot; Administrador J40</p><div id="onlineStructureTools" class="online-tools" hidden></div>
+<section id="onlinePrivate" class="screen catalog"><div class="titlebar"><h1>Ideas para la canci&#243;n terminada</h1><div class="actions"><button id="publicManageShortcut" class="small" hidden>Canciones públicas</button><button id="onlineEditToggle" class="small" hidden>Editar p&aacute;gina</button><button id="onlineLogout" class="back">Cerrar sesi&#243;n</button></div></div><div id="onlineAccessPanel" class="online-access-panel"><h2 id="onlineRoleTitle">Acceso autorizado</h2><p id="onlineRoleMessage"></p><p>El cat&#225;logo musical en l&#237;nea est&#225; en preparaci&#243;n.</p><button type="button" class="outline" data-view="home">Volver al inicio</button></div><div id="onlineAdminPanel" hidden><p id="onlineModeTitle" class="gold" hidden>Modo editor &middot; Administrador J40</p><div id="onlineStructureTools" class="online-tools" hidden></div>
 <div id="onlineGenres" class="genres"></div>
 <div class="cols"><aside id="onlineAlbums" class="albums"></aside>
 <div class="tracks-col"><h2 id="onlineAlbumTitle"></h2><p id="onlineAlbumArtist" class="subtitle"></p>
@@ -269,7 +315,28 @@ header nav button{font-family:Georgia,'Times New Roman',serif;font-size:clamp(14
 <div class="transport"><button id="onlinePrev" aria-label="Anterior" disabled>&#9198;</button><button id="onlinePlay" class="play" aria-label="Reproducir" disabled>&#9654;</button><button id="onlineNext" aria-label="Siguiente" disabled>&#9197;</button></div>
 <input id="onlineVolume" type="range" min="0" max="1" step=".01" value="1" aria-label="Volumen">
 <p id="onlineCatalogStatus" role="status" class="notice"></p></div></div></div></section><section id="private" class="screen catalog"><div class="titlebar"><h1>Ideas para la canción terminada</h1><button id="logout" class="back">Cerrar sesión</button></div><div id="genres" class="genres"></div><div class="cols"><aside id="albums" class="albums"></aside><div class="tracks-col"><h2 id="albumTitle"></h2><p id="albumArtist" class="subtitle"></p><div id="privateTracks"></div></div><div id="privatePlayer" class="player"></div></div></section>
-<section id="public" class="screen catalog"><h1>Composiciones</h1><input id="search" class="field search" placeholder="Buscar una canción…"><div class="cols public-cols"><div class="tracks-col" id="publicTracks"></div><div class="player" id="publicPlayer"></div></div></section>
+<section id="public" class="screen catalog"><div id="publicLocal"><h1>Composiciones</h1><input id="search" class="field search" placeholder="Buscar una canción…"><div class="cols public-cols"><div class="tracks-col" id="publicTracks"></div><div class="player" id="publicPlayer"></div></div></div><div id="publicOnline" hidden>
+  <div class="guitar-admin-header"><button id="publicEditToggle" class="small" hidden>Editar canciones públicas</button><button id="publicSignOut" class="back" hidden>Cerrar sesión</button></div>
+  <div class="guitar-grid">
+    <div class="guitar-list-col">
+      <h1>Composiciones en guitarra</h1>
+      <p class="guitar-subtitle" id="publicAuthor">Juan Oyanedel · Autor y compositor</p>
+      <input id="publicSearch" class="guitar-search" type="search" placeholder="Buscar una canción…" aria-label="Buscar una canción">
+      <div id="publicSongList" class="guitar-list" aria-label="Composiciones en guitarra"></div>
+      <div id="publicEditorActions" hidden><button id="publicAddSong" type="button">+ Añadir canción</button><button id="publicImportFolder" type="button">Importar carpeta</button><button id="publicRefresh" type="button">Actualizar</button></div>
+      <input id="publicFile" type="file" multiple hidden><input id="publicFolder" type="file" webkitdirectory multiple hidden><input id="publicReplaceFile" type="file" hidden>
+      <p id="publicSongStatus" role="status"></p>
+    </div>
+    <div class="guitar-player">
+      <div class="guitar-portrait"><img id="publicPortrait" alt="J40 de espaldas con su guitarra"></div>
+      <h2 id="publicSongTitle">Selecciona una canción</h2><p id="publicSongArtist">J40 · Voz y guitarra</p>
+      <audio id="publicAudio" preload="metadata" hidden></audio>
+      <div class="guitar-progress"><span id="publicTime">0:00</span><input type="range" id="publicSeek" min="0" max="1000" value="0" disabled aria-label="Progreso de reproducción"><span id="publicDuration">0:00</span></div>
+      <div class="guitar-controls"><button id="publicPrev" type="button" aria-label="Anterior" disabled>◀❙</button><button id="publicPlay" type="button" aria-label="Reproducir" disabled>▶</button><button id="publicNext" type="button" aria-label="Siguiente" disabled>❙▶</button><div class="guitar-volume"><span aria-hidden="true">◖))</span><input type="range" id="publicVolume" min="0" max="1" step=".01" value="1" aria-label="Volumen"></div></div>
+    </div>
+  </div>
+</div>
+</section>
 <section id="about" class="screen"><div class="about"><img id="aboutImg" alt="" hidden=""><button id="editBiography" class="small about-edit hidden">✎ Editar biografía</button><div><h1>Sobre el autor</h1><h2 id="siteAboutName" class="site-author-name"></h2><p id="siteAboutRole" class="site-author-role"></p><div id="bio" class="rich-body" style="white-space: normal;"><h1>J40 — Sobre el autor</h1><p>Mi nombre es Juan Oyanedel, y la música ha sido parte de mi vida desde que tengo memoria.</p><p>Crecí en una familia apasionada por la música, rodeado de los distintos gustos de mis hermanos y mis padres. Desde pequeño aprendí a disfrutar de diferentes estilos, sin sentir la necesidad de identificarme exclusivamente con uno de ellos.</p><p>En la misma calle donde crecí vivía una familia de músicos que, con el paso de los años, alcanzaría reconocimiento. No tenía más de diez años cuando uno de mis vecinos comenzó su carrera musical. Mientras escuchaba sus ensayos, practicaba por mi cuenta en el patio de mi casa.</p><p>Mi primera experiencia sobre un escenario fue durante una presentación escolar, sosteniendo una caja para que uno de mis amigos pudiera tocarla. Más adelante, esos mismos amigos me incorporaron como güirista y segunda voz. Son recuerdos sencillos que conservo con mucho cariño.</p><p><strong>El nacimiento de un compositor</strong></p><p>Mi camino en la composición comenzó a mediados de 2017, cuando un amigo de la infancia compartió en Facebook un riff de blues. Al escucharlo, encontré casi de inmediato las palabras que acompañarían aquella melodía.</p><p>Así nació mi primera composición. Quizás no fue la mejor, pero bastaron un par de minutos para descubrir algo que hasta entonces no había explorado.</p><p>Desde aquel momento comencé a buscar pistas instrumentales y acompañamientos de libre uso para practicar diariamente. Me propuse un desafío personal: componer diez canciones al día.</p><p>Tiempo después, mientras tocaba la guitarra y buscaba las palabras para una melodía que ya comenzaba a tomar forma, mi hija menor dijo una frase que encajó casi perfectamente con aquellas notas. Sin proponérselo, me había entregado parte del coro.</p><p>Así nació mi primera composición desarrollada casi íntegramente por mí. Una canción cuyo origen jamás olvidaré.</p><p><strong>Influencias musicales</strong></p><p>Mi identidad musical se nutre de una gran diversidad de artistas y agrupaciones, entre ellos Bronco, Marisela, Ace of Base, Dr. Alban, Twenty 4 Seven, Deep Purple, Dream Theater y Rhapsody.</p><p>Dentro de la cumbia, Los Wawancó ocuparon un lugar especial entre mis preferencias. Posteriormente, el movimiento tropical argentino me permitió descubrir agrupaciones como Red, Green, Ráfaga, La Rosa y Potencia.</p><p>Con Potencia comprendí la libertad expresiva que podía alcanzar un vocalista, mientras que con el grupo La Cumbia descubrí las posibilidades de la guitarra dentro de este género.</p><p>Todas estas influencias me permitieron desarrollar una identidad musical abierta, explorando distintos estilos sin encasillar mi creatividad.</p><p><strong>El significado de J40</strong></p><p>J40 nace de la unión entre la inicial de mi nombre y una edad que marcó profundamente mi vida: los cuarenta años.</p><p>Fue una etapa de transformación personal, en la que dejé atrás mucho de lo que conocía y de aquello que me representaba.</p><p>A los cuarenta años comencé a comprender quién había sido, quién era y qué debía hacer de ahí en adelante.</p><p>J40 representa ese descubrimiento.</p><p><strong>La búsqueda de un propósito</strong></p><p>Compongo por una necesidad interior, por ese vacío constante que intento llenar a través de las palabras y las melodías. Es una búsqueda permanente de aquella canción perfecta que todavía no encuentro.</p><p>Mis composiciones nacen de vivencias personales y ajenas. Busco que quien las escuche pueda sentirse acompañado, que comprenda que no está solo, que otras personas han vivido experiencias similares y que es posible superarlas.</p><p>No pretendo tener todas las respuestas. Solo espero que alguna de mis canciones pueda acompañar a alguien en un momento importante de su vida.</p><p>Con el paso del tiempo, aquella búsqueda se ha transformado en mi propósito.</p><p><strong>Y mientras exista algo que expresar, seguiré componiendo.</strong></p><p><em>Juan Oyanedel — J40</em><br><em>Autor y compositor</em></p></div></div></div></section>
 <section id="bioeditor" class="screen rich-edit-section"><div class="rich-head"><h1>Editar biografía</h1><div class="admin-actions"><button id="richCancel" class="small">Cancelar</button><button id="richSave" class="outline">Guardar biografía</button></div></div><div class="rich-toolbar" id="richToolbar">
 <button data-rich="bold" title="Negrita"><b>B</b></button><button data-rich="italic" title="Cursiva"><i>I</i></button><button data-rich="underline" title="Subrayado"><u>U</u></button>
@@ -313,7 +380,7 @@ function status(t){$('status').textContent=t}
 async function save(t='Cambios guardados.'){if(!db)throw Error('Almacenamiento local no disponible');await put('data','catalog',data);status(t)}
 const run=fn=>async e=>{try{await fn(e)}catch(err){status('Error: '+err.message);console.error(err)}};
 function stop(){audio.pause();audio.removeAttribute('src');audio.load();selected=null}
-function show(v){if(v==='private'&&!local)v='gate';if(v==='onlinePrivate'&&!onlineSession)v='gate';if(v==='gate'&&!local&&onlineSession&&Date.now()<onlineSession.expiresAt)v='onlinePrivate';if(['admin','visual','builder','bioeditor'].includes(v)&&!local)v='home';if(view!==v){stop();if(view==='onlinePrivate')clearOnlineAudio()}view=v;document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===v));document.querySelectorAll('nav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$('navComps').classList.toggle('active',['gate','private','public','onlinePrivate'].includes(v));$('drop').classList.remove('open');$('explore').setAttribute('aria-expanded','false');if(v==='private')renderPrivate();if(v==='public')renderPublic();if(v==='admin')renderAdmin();if(v==='visual')renderVisual();if(v==='builder')renderBuilder();if(v==='bioeditor')openRichEditor();if(v==='home')renderHomeBlocks();scrollTo(0,0)}
+function show(v){if(v==='private'&&!local)v='gate';if(v==='onlinePrivate'&&!onlineSession)v='gate';if(v==='gate'&&!local&&onlineSession&&Date.now()<onlineSession.expiresAt)v='onlinePrivate';if(['admin','visual','builder','bioeditor'].includes(v)&&!local)v='home';if(view!==v){stop();if(view==='onlinePrivate')clearOnlineAudio();if(view==='public'&&!local&&typeof stopGuitarPlayer==='function')stopGuitarPlayer()}view=v;document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===v));document.querySelectorAll('nav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$('navComps').classList.toggle('active',['gate','private','public','onlinePrivate'].includes(v));$('drop').classList.remove('open');$('explore').setAttribute('aria-expanded','false');if(v==='private')renderPrivate();if(v==='public')renderPublic();if(v==='admin')renderAdmin();if(v==='visual')renderVisual();if(v==='builder')renderBuilder();if(v==='bioeditor')openRichEditor();if(v==='home')renderHomeBlocks();scrollTo(0,0)}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
 $('navComps').onclick=()=>{show('home');$('drop').classList.add('open');$('explore').setAttribute('aria-expanded','true');$('explore').focus()};
 $('explore').onclick=()=>{$('drop').classList.toggle('open');$('explore').setAttribute('aria-expanded',String($('drop').classList.contains('open')))};
@@ -521,7 +588,7 @@ let onlineEditing=false;
 function onlineIsEditor(){return onlineEditing&&onlineSession?.role==='admin'}
 function onlineModeControls(){
  const admin=onlineSession?.role==='admin';
- $('onlineGlobalEdit').hidden=!admin;$('onlineEditToggle').hidden=!admin;$('onlineStructureTools').hidden=true;$('onlineEditActions').hidden=!onlineIsEditor();$('onlineSongActions').hidden=!onlineIsEditor();if(typeof syncDesignAccess==='function')syncDesignAccess();$('onlineUploadStatus').hidden=!onlineIsEditor();$('onlineCoverButton').hidden=!onlineIsEditor();$('onlineCoverRemove').hidden=!onlineIsEditor();
+ $('onlineGlobalEdit').hidden=!admin;$('onlineEditToggle').hidden=!admin;$('onlineStructureTools').hidden=true;$('onlineEditActions').hidden=!onlineIsEditor();$('onlineSongActions').hidden=!onlineIsEditor();if(typeof syncDesignAccess==='function')syncDesignAccess();if(typeof syncGuitarAccess==='function')syncGuitarAccess();$('onlineUploadStatus').hidden=!onlineIsEditor();$('onlineCoverButton').hidden=!onlineIsEditor();$('onlineCoverRemove').hidden=!onlineIsEditor();
  $('onlineEditToggle').textContent=onlineEditing?'Ver p\u00e1gina final':'Editar p\u00e1gina';$('onlineGlobalEdit').textContent=onlineEditing?'Ver p\u00e1gina final':'Editor';$('onlineModeTitle').hidden=!onlineIsEditor();
 }
 function setOnlineEditing(value){if(onlineSession?.role!=='admin'||onlineCatalogBusy)return;onlineEditing=!!value;onlineModeControls();renderOnlineCatalog()}
@@ -624,7 +691,7 @@ function currentGenre(){return data.genres.find(g=>g.id===genreId)||data.genres[
 function currentAlbum(g){if(!g)return null;for(let p of g.projects){let a=p.albums.find(a=>a.id===albumId);if(a)return {p,a}}for(let p of g.projects){if(p.albums.length)return {p,a:p.albums[0]}}return null}
 function renderPrivate(){let g=currentGenre(),cur=currentAlbum(g);genreId=g?.id;albumId=cur?.a.id;const bar=$('genres');bar.replaceChildren();data.genres.forEach((x,i)=>{if(i)bar.append(el('span','','·'));bar.append(button(x.name,()=>{stop();genreId=x.id;albumId=null;renderPrivate()},x.id===genreId?'active':''))});const list=$('albums');list.replaceChildren();if(local&&g&&g.projects.length>1)list.append(el('p','reorder-note','Ordenar proyectos con ↑ y ↓'));
 g?.projects.forEach(p=>{let div=el('div','project'),head=el('div','project-head');head.append(el('h2','',p.name));if(local&&g.projects.length>1){let arrows=el('div','sort-control');for(let d of [-1,1]){let b=button(d===-1?'↑':'↓',async()=>{try{let i=g.projects.indexOf(p),j=i+d;if(j<0||j>=g.projects.length)return;[g.projects[i],g.projects[j]]=[g.projects[j],g.projects[i]];await save('Orden de proyectos actualizado.');renderPrivate()}catch(e){list.prepend(el('p','reorder-error','No se pudo guardar: '+e.message));}},'');b.title=(d===-1?'Subir ':'Bajar ')+p.name;b.setAttribute('aria-label',b.title);let i=g.projects.indexOf(p);b.disabled=i+d<0||i+d>=g.projects.length;arrows.append(b)}head.append(arrows)}div.append(head);p.albums.forEach(a=>div.append(button(a.name,()=>{stop();albumId=a.id;renderPrivate()},a.id===albumId?'selected':'')));if(!p.albums.length)div.append(el('p','notice','Sin álbumes todavía.'));list.append(div)});$('albumTitle').textContent=cur?.a.name||'Sin álbumes';$('albumArtist').textContent=cur?.p.name||'';renderTracks('private',cur?.a.tracks||[],cur?.p.name||'',cur?.a.cover||null)}
-function renderPublic(){let q=$('search').value.trim().toLowerCase();renderTracks('public',data.public.filter(t=>t.title.toLowerCase().includes(q)),'J40',null)}
+function renderPublic(){if(!local){openGuitarCatalog();return}let q=$('search').value.trim().toLowerCase();renderTracks('public',data.public.filter(t=>t.title.toLowerCase().includes(q)),'J40',null)}
 function audioName(f){return f.name.replace(/\.[^.]+$/,'').replace(/^\s*\d+\s*[._–-]\s*/,'').trim()||f.name}
 function audioFile(f){return /^audio\//i.test(f.type)||/\.(mp3|wav|m4a|aac|ogg|flac|opus|aif|aiff)$/i.test(f.name)}
 function pickFiles(folder,multi,callback){const f=el('input');f.type='file';f.accept='audio/*,.mp3,.wav,.m4a,.flac,.ogg';f.multiple=multi;if(folder)f.setAttribute('webkitdirectory','');f.hidden=true;document.body.append(f);f.onchange=async()=>{const files=Array.from(f.files);f.remove();await callback(files)};f.oncancel=()=>f.remove();f.click()}
@@ -892,6 +959,90 @@ $('siteDesignCancel').onclick=()=>{if(siteDesignBusy)return;siteDraft=null;apply
 $('siteDesignRestore').onclick=restoreSiteDesign;
 $('siteDesignDefault').onclick=()=>{if(!siteDesignAdmin()||siteDesignBusy||!confirm('Cargar el diseño original como vista previa?'))return;siteDraft={};applySiteDesign();renderSiteDesignControls();siteDesignStatus('Diseño original cargado. Guarda para publicarlo.')};
 for(const tab of $('siteDesignTabs').querySelectorAll('button'))tab.onclick=()=>chooseSiteDesignGroup(tab.dataset.group);
+
+/* Public guitar catalog — only explicitly published recordings, no private lookup. */
+const GUITAR_BUCKET='j40-public-guitar',GUITAR_TABLE='/rest/v1/j40_public_songs';
+const GUITAR_FIELDS='id,title,object_key,format,size_bytes,duration_seconds,position,created_at';
+let guitarSongs=[],guitarSelectedId=null,guitarEditing=false,guitarBusy=false,guitarLoaded=false,guitarLoadId=0,guitarReplaceId=null;
+function guitarAdmin(){try{return onlineAdminSession()}catch{return null}}
+function guitarCanEdit(){return !local&&guitarEditing&&!!guitarAdmin()&&!guitarBusy}
+function guitarStatus(message){$('publicSongStatus').textContent=message}
+function guitarAudioUrl(row){return J40_SUPABASE_URL+'/storage/v1/object/public/'+GUITAR_BUCKET+'/'+row.object_key.split('/').map(encodeURIComponent).join('/')}
+function guitarValidRow(r){return r&&typeof r.title==='string'&&typeof r.id==='string'&&typeof r.object_key==='string'&&/^guitar\/[0-9a-f-]{36}\.(mp3|wav)$/.test(r.object_key)}
+function guitarDuration(n){return Number.isFinite(n)&&n>0?fmt(n):'—'}
+function syncGuitarAccess(){const admin=!local&&!!guitarAdmin();if(!admin)guitarEditing=false;$('publicManageShortcut').hidden=!admin;$('publicEditToggle').hidden=!admin;$('publicSignOut').hidden=!admin;$('publicEditToggle').textContent=guitarEditing?'Ver página final':'Editar canciones públicas';$('publicEditorActions').hidden=!admin||!guitarEditing;if(!local&&view==='public')paintGuitarSongs()}
+function setGuitarBusy(flag){guitarBusy=flag;for(const id of ['publicAddSong','publicImportFolder','publicRefresh','publicEditToggle'])$(id).disabled=flag;paintGuitarSongs()}
+function paintGuitarSongs(){
+ if(local)return;const list=$('publicSongList');list.replaceChildren();const q=$('publicSearch').value.trim().toLocaleLowerCase('es'),matches=guitarSongs.filter(r=>r.title.toLocaleLowerCase('es').includes(q));
+ if(!matches.length)list.append(el('p','guitar-empty',!guitarLoaded?'Cargando composiciones…':q?'No se encontraron canciones.':'Próximamente, nuevas composiciones en guitarra.'));
+ for(const row of matches){const idx=guitarSongs.findIndex(r=>r.id===row.id),active=row.id===guitarSelectedId,b=button('',()=>playGuitarSong(row),'guitar-row-main');b.title='Reproducir '+row.title;b.setAttribute('aria-label',b.title);
+ b.append(el('span','guitar-num',String(idx+1).padStart(2,'0')),el('span','guitar-title',row.title),el('span','guitar-round',active&&!$('publicAudio').paused?'Ⅱ':'▶'),el('span','guitar-duration',guitarDuration(row.duration_seconds)));
+ const div=el('div','guitar-row'+(active?' active':''));div.append(b);
+ if(guitarEditing&&guitarAdmin()){const tools=el('div','guitar-admin-tools');for(const [label,title,fn,disabled] of [['✎','Editar título',()=>renameGuitarSong(row),false],['↻','Reemplazar audio',()=>{if(!guitarCanEdit())return;guitarReplaceId=row.id;$('publicReplaceFile').value='';$('publicReplaceFile').click()},false],['↑','Subir canción',()=>moveGuitarSong(row,guitarSongs[idx-1]),idx===0],['↓','Bajar canción',()=>moveGuitarSong(row,guitarSongs[idx+1]),idx===guitarSongs.length-1],['×','Retirar canción pública',()=>deleteGuitarSong(row),false]]){const btn=button(label,fn);btn.title=title;btn.setAttribute('aria-label',title+' '+row.title);btn.disabled=guitarBusy||disabled;tools.append(btn)}div.append(tools)}
+ list.append(div);
+ }
+}
+async function readGuitarSongs(){
+ const r=await fetch(J40_SUPABASE_URL+GUITAR_TABLE+'?select='+GUITAR_FIELDS+'&order=position.asc,created_at.asc,id.asc',{headers:{apikey:J40_SUPABASE_PUBLIC_KEY},cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Error('No se pudo cargar el catálogo público (HTTP '+r.status+').');const rows=await r.json();if(!Array.isArray(rows))throw Error('Respuesta inesperada del catálogo.');return rows.filter(guitarValidRow)
+}
+async function loadGuitarSongs({preserveStatus=false}={}){
+ const id=++guitarLoadId;if(!preserveStatus)guitarStatus('');try{const rows=await readGuitarSongs();if(id!==guitarLoadId)return;guitarSongs=rows;guitarLoaded=true;if(guitarSelectedId&&!rows.some(r=>r.id===guitarSelectedId))stopGuitarPlayer();paintGuitarSongs();updateGuitarPlayer()}catch(e){if(id!==guitarLoadId)return;guitarLoaded=true;paintGuitarSongs();guitarStatus(e.message)}
+}
+function openGuitarCatalog(){
+ $('publicLocal').hidden=true;$('publicOnline').hidden=false;$('publicPortrait').src=SITE_BACK;syncGuitarAccess();paintGuitarSongs();loadGuitarSongs();
+}
+function stopGuitarPlayer(){const a=$('publicAudio');a.pause();a.removeAttribute('src');a.load();guitarSelectedId=null;updateGuitarPlayer()}
+function updateGuitarPlayer(){
+ const a=$('publicAudio'),row=guitarSongs.find(r=>r.id===guitarSelectedId),idx=guitarSongs.indexOf(row);const duration=Number.isFinite(a.duration)&&a.duration>0?a.duration:(row?.duration_seconds||0);$('publicSongTitle').textContent=row?.title||'Selecciona una canción';$('publicTime').textContent=fmt(a.currentTime||0);$('publicDuration').textContent=fmt(duration);$('publicSeek').disabled=!row||!duration;$('publicSeek').value=duration?Math.round(1000*(a.currentTime||0)/duration):0;$('publicPlay').disabled=!row&&!guitarSongs.length;$('publicPlay').textContent=a.paused?'▶':'Ⅱ';$('publicPlay').setAttribute('aria-label',a.paused?'Reproducir':'Pausar');$('publicPrev').disabled=idx<=0;$('publicNext').disabled=idx<0||idx===guitarSongs.length-1
+}
+function playGuitarSong(row){
+ if(!row||!guitarValidRow(row))return;const a=$('publicAudio');if(guitarSelectedId===row.id){if(!a.paused){a.pause();return}}else{guitarSelectedId=row.id;a.src=guitarAudioUrl(row);a.load()}
+ guitarStatus('');a.play().catch(()=>guitarStatus('No se pudo reproducir la grabación. Intenta nuevamente.'));updateGuitarPlayer();paintGuitarSongs();
+}
+function guitarStep(dir){const i=guitarSongs.findIndex(r=>r.id===guitarSelectedId);if(i>=0&&guitarSongs[i+dir])playGuitarSong(guitarSongs[i+dir])}
+$('publicPlay').onclick=()=>{const row=guitarSongs.find(r=>r.id===guitarSelectedId)||guitarSongs[0];if(row)playGuitarSong(row)};
+$('publicPrev').onclick=()=>guitarStep(-1);$('publicNext').onclick=()=>guitarStep(1);
+$('publicSeek').oninput=()=>{const a=$('publicAudio');if(Number.isFinite(a.duration)&&a.duration>0)a.currentTime=a.duration*Number($('publicSeek').value)/1000};
+$('publicVolume').oninput=()=>{$('publicAudio').volume=Number($('publicVolume').value)};
+for(const event of ['timeupdate','loadedmetadata','durationchange'])$('publicAudio').addEventListener(event,updateGuitarPlayer);
+for(const event of ['play','pause'])$('publicAudio').addEventListener(event,()=>{updateGuitarPlayer();if(view==='public')paintGuitarSongs()});
+$('publicAudio').onended=()=>guitarStep(1);
+$('publicAudio').onerror=()=>{if(guitarSelectedId)guitarStatus('No se pudo abrir el audio. Puede haber sido retirado.')};
+$('publicSearch').oninput=paintGuitarSongs;
+$('publicEditToggle').onclick=()=>{if(!guitarAdmin()||guitarBusy)return;guitarEditing=!guitarEditing;syncGuitarAccess()};
+$('publicManageShortcut').onclick=()=>{if(!guitarAdmin()||guitarBusy)return;guitarEditing=true;show('public')};
+$('publicSignOut').onclick=()=>onlineSignOut();
+$('publicRefresh').onclick=()=>{if(guitarCanEdit())loadGuitarSongs()};
+$('publicAddSong').onclick=()=>{if(guitarCanEdit()){$('publicFile').value='';$('publicFile').click()}};
+$('publicImportFolder').onclick=()=>{if(guitarCanEdit()){$('publicFolder').value='';$('publicFolder').click()}};
+function guitarFormat(file){return file.name.toLowerCase().match(/\.(mp3|wav)$/)?.[1]||null}
+function guitarTitle(file){return audioName(file).trim().slice(0,200)||'Sin título'}
+function guitarMediaInfo(file){return new Promise(resolve=>{const a=document.createElement('audio'),url=URL.createObjectURL(file);let done=false;const finish=()=>{if(done)return;done=true;clearTimeout(timer);let n=Number.isFinite(a.duration)&&a.duration>0?Math.min(86400,Math.round(a.duration)):null;a.removeAttribute('src');a.load();URL.revokeObjectURL(url);resolve(n)};const timer=setTimeout(finish,4000);a.onloadedmetadata=finish;a.onerror=finish;a.preload='metadata';a.src=url})}
+async function guitarUploadObject(session,file,key,format){await catalogRequest(session,'/storage/v1/object/'+GUITAR_BUCKET+'/'+key,{method:'POST',headers:{'Content-Type':format==='mp3'?'audio/mpeg':'audio/wav','x-upsert':'false'},body:file})}
+async function guitarRemoveObject(session,key){await catalogRequest(session,'/storage/v1/object/'+GUITAR_BUCKET,{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({prefixes:[key]})})}
+async function uploadGuitarSongs(files,folder=false){
+ if(!guitarCanEdit())return;const session=guitarAdmin(),all=[...files],valid=folder?all.filter(guitarFormat):all;
+ if(!valid.length){guitarStatus('No se encontraron grabaciones MP3 o WAV.');return}if(valid.some(f=>!guitarFormat(f)||f.size<1||f.size>50000000)){guitarStatus('Selecciona archivos MP3 o WAV de hasta 50 MB cada uno.');return}
+ if(!confirm('Publicar '+valid.length+' grabación(es) en Composiciones en guitarra? Cualquier visitante podrá escucharlas y acceder al archivo. Los álbumes privados no se modificarán.'))return;
+ valid.sort((a,b)=>a.name.localeCompare(b.name,'es',{numeric:true,sensitivity:'base'}));setGuitarBusy(true);let count=0;
+ try{for(const file of valid){ensureOnlineSession(session);const format=guitarFormat(file),id=crypto.randomUUID(),key='guitar/'+crypto.randomUUID()+'.'+format,title=guitarTitle(file);guitarStatus('Publicando '+(count+1)+' de '+valid.length+': '+title);const duration=await guitarMediaInfo(file);await guitarUploadObject(session,file,key,format);
+  try{const r=await catalogRequest(session,GUITAR_TABLE,{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({id,title,object_key:key,format,size_bytes:file.size,duration_seconds:duration})});const rows=await r.json();if(!Array.isArray(rows)||rows[0]?.id!==id)throw Error('No se confirmó el registro.');count++}
+  catch(e){let rows;try{rows=await readGuitarSongs()}catch{}if(rows?.some(r=>r.id===id)){count++;continue}if(rows)try{await guitarRemoveObject(session,key)}catch{}throw e}
+ }guitarStatus(count+' canción(es) publicada(s).')}catch(e){guitarStatus('Se publicaron '+count+' de '+valid.length+'. '+e.message+' Actualiza antes de reintentar.')}finally{setGuitarBusy(false);if(onlineSession===session)await loadGuitarSongs({preserveStatus:true})}
+}
+$('publicFile').onchange=()=>uploadGuitarSongs($('publicFile').files);
+$('publicFolder').onchange=()=>uploadGuitarSongs($('publicFolder').files,true);
+async function patchGuitarSong(session,row,changes){const r=await catalogRequest(session,GUITAR_TABLE+'?id=eq.'+encodeURIComponent(row.id),{method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(changes)});const rows=await r.json();if(rows[0]?.id!==row.id)throw Error('No se confirmó el cambio.');return rows[0]}
+async function renameGuitarSong(row){if(!guitarCanEdit())return;const n=prompt('Nuevo título de la canción:',row.title);if(n===null)return;const title=n.trim();if(!title||title.length>200){guitarStatus('Escribe un título válido de hasta 200 caracteres.');return}if(title===row.title)return;const session=guitarAdmin();setGuitarBusy(true);try{await patchGuitarSong(session,row,{title});guitarStatus('Título actualizado.')}catch(e){guitarStatus(e.message)}finally{setGuitarBusy(false);if(onlineSession===session)await loadGuitarSongs({preserveStatus:true})}}
+async function moveGuitarSong(row,target){if(!guitarCanEdit()||!target)return;const session=guitarAdmin();setGuitarBusy(true);try{await catalogRequest(session,'/rest/v1/rpc/j40_move_public_song',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_id:row.id,p_target:target.id})});guitarStatus('Orden actualizado.')}catch(e){guitarStatus(e.message)}finally{setGuitarBusy(false);if(onlineSession===session)await loadGuitarSongs({preserveStatus:true})}}
+async function deleteGuitarSong(row){if(!guitarCanEdit()||!confirm('Retirar permanentemente «'+row.title+'» del catálogo público? Se eliminará su archivo público, no tu archivo original ni ninguna canción privada.'))return;const session=guitarAdmin();setGuitarBusy(true);try{if(guitarSelectedId===row.id)stopGuitarPlayer();await guitarRemoveObject(session,row.object_key);const res=await catalogRequest(session,GUITAR_TABLE+'?id=eq.'+encodeURIComponent(row.id),{method:'DELETE',headers:{Prefer:'return=representation'}});const rows=await res.json();if(rows[0]?.id!==row.id)throw Error('No se confirmó el retiro.');guitarStatus('Canción retirada del catálogo público.')}catch(e){guitarStatus('No se completó el retiro: '+e.message+' Actualiza y, si sigue visible, vuelve a intentarlo.')}finally{setGuitarBusy(false);if(onlineSession===session)await loadGuitarSongs({preserveStatus:true})}}
+$('publicReplaceFile').onchange=async()=>{
+ const row=guitarSongs.find(r=>r.id===guitarReplaceId),file=$('publicReplaceFile').files[0];guitarReplaceId=null;if(!row||!file||!guitarCanEdit())return;const format=guitarFormat(file);if(!format||file.size<1||file.size>50000000){guitarStatus('Selecciona un MP3 o WAV de hasta 50 MB.');return}if(!confirm('Reemplazar la grabación pública de «'+row.title+'»? El audio nuevo será accesible para cualquier visitante.'))return;
+ const session=guitarAdmin(),key='guitar/'+crypto.randomUUID()+'.'+format;setGuitarBusy(true);try{guitarStatus('Cargando nueva grabación…');const duration=await guitarMediaInfo(file);await guitarUploadObject(session,file,key,format);let changed=false;
+ try{await patchGuitarSong(session,row,{object_key:key,format,size_bytes:file.size,duration_seconds:duration});changed=true}catch(e){let rows;try{rows=await readGuitarSongs()}catch{}if(rows?.find(r=>r.id===row.id)?.object_key===key)changed=true;else{if(rows)try{await guitarRemoveObject(session,key)}catch{}throw e}}
+ if(changed){if(guitarSelectedId===row.id)stopGuitarPlayer();try{await guitarRemoveObject(session,row.object_key);guitarStatus('Audio reemplazado.')}catch(e){guitarStatus('El audio nuevo está publicado, pero no se pudo eliminar el archivo público anterior. '+e.message)}}
+ }catch(e){guitarStatus('No se completó el reemplazo: '+e.message)}finally{setGuitarBusy(false);if(onlineSession===session)await loadGuitarSongs({preserveStatus:true})}
+};
 
 (async()=>{if(local){$('localbar').classList.remove('hidden');$('preview').classList.remove('hidden');$('editBiography').classList.remove('hidden');$('editContact').classList.remove('hidden');try{db=await openDB();data=await get('data','catalog')||data;await put('data','catalog',data)}catch(e){console.error(e);status('No se pudo abrir el almacenamiento local.')}}else{$('onlineMode').hidden=false;$('password').required=true;setOnlineMode(false)}await identity();if(!local){siteBioOriginal=$('bio').innerHTML;const temp=$('bio').cloneNode(true);temp.querySelector('h1')?.remove();siteBioPlain=[...temp.children].map(n=>n.textContent).join('\n\n')||temp.textContent;applySiteDesign();loadSiteDesign()}show('home')})();
 </script>

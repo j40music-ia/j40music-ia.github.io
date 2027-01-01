@@ -295,12 +295,51 @@ header nav button{font-family:Georgia,'Times New Roman',serif;font-size:clamp(14
  #publicOnline .guitar-controls{gap:18px}
 }
 
+/* J40 administration: scoped to its own screen. */
+#j40Dashboard[hidden],#j40Dashboard [hidden],#j40MemberMessages [hidden],#j40MemberNotice[hidden],#j40DashboardNav[hidden],#j40MemberMsgNav[hidden],#j40SignupToggle[hidden],#j40LegacyToggle[hidden],#j40ConsultTrack[hidden],#j40MemberMsgShortcut[hidden]{display:none!important}
+.j40-privacy{font:12px/1.5 Arial,sans-serif;color:#b8ab94;margin:10px 0;text-align:left}
+#j40Dashboard{padding:20px clamp(15px,2.5vw,35px) 42px;max-width:none;min-height:78vh;color:#f3ede1}
+.j40-dash-header,.j40-panel-title,.j40-dash-top,.j40-dash-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.j40-dash-header{border-bottom:1px solid #8c7450;padding-bottom:18px;margin-bottom:20px}
+.j40-dash-header h1{font:clamp(26px,3vw,41px) Georgia,serif;margin:0;color:#e2cb9e}.j40-dash-header p{margin:5px 0 0;font-size:14px;color:#b7ac97}
+.j40-dash-layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:22px}
+.j40-sidebar{border-right:1px solid #6b5633;padding-right:14px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.j40-sidebar button{font:16px Georgia,serif;text-align:left;padding:13px 12px;border:1px solid transparent;border-radius:4px;color:#e4d7bf}
+.j40-sidebar button.active,.j40-sidebar button:hover{border-color:#a78a53;background:#262015;color:#f0dba8}
+.j40-dash-main{min-width:0}.j40-panel-title h2{font:clamp(26px,3vw,38px) Georgia,serif;margin:8px 0 18px}.j40-panel-title h3{margin:0}
+.j40-dash-button,.j40-dash-main select,.j40-dash-main input[type=search]{padding:9px 13px;border:1px solid #806b46;border-radius:4px;color:#e2cc9f;background:#090909;font-size:14px}
+.j40-dash-button:hover{background:#2b2316}.j40-link{color:#d5b980;text-decoration:underline;text-underline-offset:3px;padding:5px;font-size:13px}
+#j40Unread{background:#b69756;color:#090909;padding:1px 6px;border-radius:12px;margin-left:5px}
+.j40-notify{margin:0 0 18px auto;max-width:500px;border:1px solid #b49862;background:#10100e;border-radius:6px;padding:15px}
+.j40-notify h2{font-size:24px;margin:0 0 8px}.j40-notify p{padding:9px 0;border-bottom:1px solid #3d3527;margin:0}
+.j40-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px 0 16px}
+.j40-stats article,.j40-panel{background:linear-gradient(120deg,#0d0c09,#080807);border:1px solid #806b46;border-radius:6px;padding:15px;min-width:0}
+.j40-stats article span{display:block;color:#dbd1bd;font-size:14px;margin-bottom:7px}.j40-stats article strong{color:#fff0d5;font:clamp(25px,2.5vw,38px) Georgia,serif}
+.j40-grid-upper{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;margin:0 0 14px}
+.j40-grid-lower{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+.j40-panel h3{font:clamp(19px,1.9vw,25px) Georgia,serif;margin:0 0 12px;color:#f0e5d0}
+.j40-panel p{font-size:14px;color:#bdb3a1;line-height:1.5}.j40-panel hr{border:0;border-top:1px solid #50432c;margin:16px 0}
+#j40ActivityChart{display:block;width:100%;height:210px}.j40-legend{display:flex;justify-content:center;gap:18px;font-size:12px;color:#c7a669;margin-top:8px}.j40-legend span+span{color:#f1e4cf}
+.j40-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #51452e;padding:10px 0;font-size:14px;overflow-wrap:anywhere}.j40-row:last-child{border-bottom:0}
+.j40-table-wrap{overflow:auto}.j40-user-table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}.j40-user-table th,.j40-user-table td{padding:10px 7px;border-bottom:1px solid #51452e;white-space:normal;overflow-wrap:anywhere}.j40-user-table th{color:#e2cd9e;font-weight:400}
+.j40-user-table td:first-child{max-width:200px}.j40-status{color:#dbca9d}.j40-status.blocked{color:#d59188}
+#j40UserSearch{width:min(100%,450px);margin:0 0 15px}#j40MemberDetails{margin-top:15px}
+#j40DashMessages .j40-grid-upper{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.j40-thread-item{padding:12px;margin:8px 0;background:#15120d;border:1px solid #54462d;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.j40-thread-item.reply{background:#201a10}.j40-thread-item small{display:block;color:#bba57c;margin-bottom:5px}
+#j40Thread,#j40GuestThread{max-height:370px;overflow:auto}#j40ReplyText,#j40GuestText{display:block;width:100%;min-height:95px;margin:12px 0;background:#090909;border:1px solid #806b46;color:#f3ede1;padding:11px;resize:vertical}
+#j40DashSettings .j40-panel{margin-bottom:14px}.j40-setting{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#e2d9c5}.j40-setting input{accent-color:#b79859;height:20px;width:20px}
+#j40DashStatus{color:#cfac71;font-size:14px;min-height:18px;margin:0 0 8px}
+.j40-member-messages{padding:32px 5vw;max-width:1050px;margin:auto}.j40-member-messages h1{font:34px Georgia,serif}.j40-member-messages #j40GuestStatus{color:#c8ad79}
+@media(max-width:950px){.j40-dash-layout{grid-template-columns:1fr}.j40-sidebar{border:0;border-bottom:1px solid #6b5633;padding:0 0 10px;flex-direction:row;overflow:auto;white-space:nowrap}.j40-sidebar button{padding:9px}.j40-grid-upper,.j40-grid-lower{grid-template-columns:1fr}.j40-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#j40DashMessages .j40-grid-upper{grid-template-columns:1fr}}
+
 </style></head><body>
 <div id="localbar" class="localbar hidden"><span>Vista de trabajo local · No publicar este archivo directamente</span><div class="local-actions"><button id="visualNav">Editar portada</button><button id="builderNav">Diseñar página</button><button id="adminNav">Administrar catálogo ⚙</button></div></div>
-<header><button class="brand" data-view="home" aria-label="Inicio J40"><span id="headerWordmark">J40</span><img id="headerLogo" class="header-logo" alt="J40" hidden=""></button><nav><button data-view="home" class="">Inicio</button><button id="navComps">Composiciones</button><button data-view="about">Sobre el autor</button><button data-view="contact">Contacto</button><button id="onlineGlobalEdit" hidden>Editor</button><button id="siteDesignOpen" hidden>Diseñar sitio</button></nav></header>
+<header><button class="brand" data-view="home" aria-label="Inicio J40"><span id="headerWordmark">J40</span><img id="headerLogo" class="header-logo" alt="J40" hidden=""></button><nav><button data-view="home" class="">Inicio</button><button id="navComps">Composiciones</button><button data-view="about">Sobre el autor</button><button data-view="contact">Contacto</button><button id="onlineGlobalEdit" hidden>Editor</button><button id="siteDesignOpen" hidden>Diseñar sitio</button><button id="j40DashboardNav" hidden>Panel</button><button id="j40MemberMsgNav" hidden>Mensajes</button></nav></header>
 <section id="home" class="screen active"><div class="hero"><img id="heroImg" alt="Retrato J40" hidden="" style="inset: 50% auto auto 50%; width: 100%; height: 100%; transform: translate(-50%, -50%);"><img id="heroLogo" class="season-logo" alt="Logo J40" style="left: 33.4348%; top: 53.2658%; width: 40.5078%; height: auto; opacity: 1; z-index: 2;"><img id="siteHomePortrait" class="site-hero-photo" alt="" hidden><img id="siteHomeBack" class="site-hero-photo" alt="" hidden><div id="heroExtras" class="extra-layers"></div><div class="copy no-image with-wordmark" id="copy"><img id="officialHeroLogo" alt="J40" hidden><div class="hero-brand">J40</div><p>Autor y compositor</p><div class="drop" id="drop"><button id="explore" class="outline" aria-expanded="false">Explorar composiciones</button><div class="menu"><button data-view="public"><span class="gold">♫</span>Público</button><button data-view="gate"><span class="gold">♙</span>Privado 🔒</button></div></div></div></div><div class="home-builder" id="homeBlocks"></div></section>
-<section id="gate" class="screen"><div class="hero gate"><img id="gateImg" class="hero-photo" alt="" hidden="" style="inset: 50% auto auto 50%; width: 100%; height: 100%; transform: translate(-50%, -50%);"><form id="gateForm" class="gate-form"><span class="gold" style="font-size:30px">🔒</span><h1>Ideas para la canción terminada</h1><p>Acceso reservado a personas autorizadas.</p><input id="onlineEmail" class="field" type="email" placeholder="Correo electr&#243;nico" autocomplete="username" aria-label="Correo electr&#243;nico" hidden><input id="password" class="field" type="password" placeholder="Contraseña de acceso" autocomplete="current-password" aria-label="Contraseña de acceso"><button class="outline">Acceder</button><p id="gateMessage" class="notice"></p><button type="button" id="onlineMode" class="back" hidden aria-pressed="false">Acceso de administrador</button><button type="button" class="back" data-view="home">Volver a composiciones</button><button type="button" id="preview" class="small hidden">Vista previa local del catálogo privado</button></form></div></section>
-<section id="onlinePrivate" class="screen catalog"><div class="titlebar"><h1>Ideas para la canci&#243;n terminada</h1><div class="actions"><button id="publicManageShortcut" class="small" hidden>Canciones públicas</button><button id="onlineEditToggle" class="small" hidden>Editar p&aacute;gina</button><button id="onlineLogout" class="back">Cerrar sesi&#243;n</button></div></div><div id="onlineAccessPanel" class="online-access-panel"><h2 id="onlineRoleTitle">Acceso autorizado</h2><p id="onlineRoleMessage"></p><p>El cat&#225;logo musical en l&#237;nea est&#225; en preparaci&#243;n.</p><button type="button" class="outline" data-view="home">Volver al inicio</button></div><div id="onlineAdminPanel" hidden><p id="onlineModeTitle" class="gold" hidden>Modo editor &middot; Administrador J40</p><div id="onlineStructureTools" class="online-tools" hidden></div>
+<section id="gate" class="screen"><div class="hero gate"><img id="gateImg" class="hero-photo" alt="" hidden="" style="inset: 50% auto auto 50%; width: 100%; height: 100%; transform: translate(-50%, -50%);"><form id="gateForm" class="gate-form"><span class="gold" style="font-size:30px">🔒</span><h1>Ideas para la canción terminada</h1><p>Acceso reservado a personas autorizadas.</p><input id="onlineEmail" class="field" type="email" placeholder="Correo electr&#243;nico" autocomplete="username" aria-label="Correo electr&#243;nico" hidden><input id="password" class="field" type="password" placeholder="Contraseña de acceso" autocomplete="current-password" aria-label="Contraseña de acceso"><div id="j40MemberNotice" class="j40-privacy" hidden>Al crear una cuenta aceptas que J40 registre tus accesos, canciones reproducidas y consultas para gestionar el catálogo. Tu actividad solo será visible para el administrador.</div>
+<button id="j40GateSubmit" class="outline">Acceder</button><p id="gateMessage" class="notice"></p><button type="button" id="j40SignupToggle" class="back" hidden>Crear cuenta</button><button type="button" id="j40LegacyToggle" class="back" hidden>Acceso con contraseña de invitado</button><button type="button" id="onlineMode" class="back" hidden aria-pressed="false">Acceso de administrador</button><button type="button" class="back" data-view="home">Volver a composiciones</button><button type="button" id="preview" class="small hidden">Vista previa local del catálogo privado</button></form></div></section>
+<section id="onlinePrivate" class="screen catalog"><div class="titlebar"><h1>Ideas para la canci&#243;n terminada</h1><div class="actions"><button id="publicManageShortcut" class="small" hidden>Canciones públicas</button><button id="j40MemberMsgShortcut" class="small" hidden>Mis mensajes</button><button id="onlineEditToggle" class="small" hidden>Editar p&aacute;gina</button><button id="onlineLogout" class="back">Cerrar sesi&#243;n</button></div></div><div id="onlineAccessPanel" class="online-access-panel"><h2 id="onlineRoleTitle">Acceso autorizado</h2><p id="onlineRoleMessage"></p><p>El cat&#225;logo musical en l&#237;nea est&#225; en preparaci&#243;n.</p><button type="button" class="outline" data-view="home">Volver al inicio</button></div><div id="onlineAdminPanel" hidden><p id="onlineModeTitle" class="gold" hidden>Modo editor &middot; Administrador J40</p><div id="onlineStructureTools" class="online-tools" hidden></div>
 <div id="onlineGenres" class="genres"></div>
 <div class="cols"><aside id="onlineAlbums" class="albums"></aside>
 <div class="tracks-col"><h2 id="onlineAlbumTitle"></h2><p id="onlineAlbumArtist" class="subtitle"></p>
@@ -314,7 +353,27 @@ header nav button{font-family:Georgia,'Times New Roman',serif;font-size:clamp(14
 <div class="time"><span id="onlineNow">0:00</span><span id="onlineDuration">0:00</span></div>
 <div class="transport"><button id="onlinePrev" aria-label="Anterior" disabled>&#9198;</button><button id="onlinePlay" class="play" aria-label="Reproducir" disabled>&#9654;</button><button id="onlineNext" aria-label="Siguiente" disabled>&#9197;</button></div>
 <input id="onlineVolume" type="range" min="0" max="1" step=".01" value="1" aria-label="Volumen">
-<p id="onlineCatalogStatus" role="status" class="notice"></p></div></div></div></section><section id="private" class="screen catalog"><div class="titlebar"><h1>Ideas para la canción terminada</h1><button id="logout" class="back">Cerrar sesión</button></div><div id="genres" class="genres"></div><div class="cols"><aside id="albums" class="albums"></aside><div class="tracks-col"><h2 id="albumTitle"></h2><p id="albumArtist" class="subtitle"></p><div id="privateTracks"></div></div><div id="privatePlayer" class="player"></div></div></section>
+<button id="j40ConsultTrack" class="small" hidden>Consultar por esta obra</button><p id="onlineCatalogStatus" role="status" class="notice"></p></div></div></div></section><section id="j40Dashboard" class="screen j40-dashboard">
+ <div class="j40-dash-header"><div><h1>Panel de administración</h1><p>Juan Oyanedel · J40 Music</p></div><div class="j40-dash-top"><button type="button" id="j40Bell" class="j40-dash-button" aria-label="Notificaciones">🔔 Notificaciones <span id="j40Unread" hidden>0</span></button><button id="j40DashPublic" class="j40-dash-button">Ver página pública</button><button id="j40DashLogout" class="j40-dash-button">Cerrar sesión</button></div></div>
+ <div id="j40NotifyBox" class="j40-notify" hidden><div class="j40-panel-title"><h2>Notificaciones</h2><button id="j40MarkRead" class="j40-dash-button">Marcar leídas</button></div><div id="j40NotifyList"></div></div>
+ <div class="j40-dash-layout">
+  <aside class="j40-sidebar" aria-label="Administración"><button data-j40-tab="summary" class="active">Resumen</button><button data-j40-tab="users">Usuarios</button><button data-j40-tab="messages">Mensajes</button><button id="j40DashCatalog">Catálogo musical</button><button id="j40DashPublicSongs">Composiciones en guitarra</button><button data-j40-tab="settings">Configuración</button></aside>
+  <main class="j40-dash-main">
+   <div class="j40-panel-title"><h2 id="j40DashTitle">Resumen de actividad</h2><div class="j40-dash-actions"><select id="j40Range" aria-label="Periodo"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 90 días</option></select><button id="j40DashRefresh" class="j40-dash-button">Actualizar</button></div></div>
+   <p id="j40DashStatus" role="status"></p>
+   <div id="j40DashSummary">
+    <div class="j40-stats"><article><span>Visitas</span><strong id="j40Visits">—</strong></article><article><span>Usuarios registrados</span><strong id="j40Users">—</strong></article><article><span>Reproducciones</span><strong id="j40Plays">—</strong></article><article><span>Mensajes nuevos</span><strong id="j40MessagesCount">—</strong></article></div>
+    <div class="j40-grid-upper"><article class="j40-panel"><h3>Actividad de visitas y reproducciones</h3><canvas id="j40ActivityChart" role="img" aria-label="Gráfico de visitas y reproducciones"></canvas><div class="j40-legend"><span>● Visitas</span><span>● Reproducciones</span></div></article><article class="j40-panel"><h3>Canciones más escuchadas</h3><div id="j40TopSongs"></div></article></div>
+    <div class="j40-grid-lower"><article class="j40-panel"><div class="j40-panel-title"><h3>Usuarios recientes</h3><button data-j40-tab="users" class="j40-link">Ver todos</button></div><div id="j40RecentUsers"></div></article><article class="j40-panel"><div class="j40-panel-title"><h3>Mensajes y solicitudes</h3><button data-j40-tab="messages" class="j40-link">Abrir</button></div><div id="j40MessagePreview"></div><hr><h3>Registro automático</h3><p id="j40AutoSummary"></p><button data-j40-tab="settings" class="j40-link">Configurar</button></article></div>
+   </div>
+   <div id="j40DashUsers" hidden><input id="j40UserSearch" type="search" placeholder="Buscar por correo..." aria-label="Buscar usuarios"><article class="j40-panel"><div id="j40AllUsers"></div></article><article id="j40MemberDetails" class="j40-panel" hidden><div class="j40-panel-title"><h3 id="j40MemberTitle"></h3><button id="j40CloseDetails" class="j40-link">Cerrar</button></div><div id="j40MemberEvents"></div></article></div>
+   <div id="j40DashMessages" hidden><div class="j40-grid-upper"><article class="j40-panel"><h3>Conversaciones</h3><div id="j40Inbox"></div></article><article class="j40-panel"><h3 id="j40ThreadTitle">Selecciona una conversación</h3><div id="j40Thread"></div><div id="j40ReplyForm" hidden><textarea id="j40ReplyText" maxlength="2000" placeholder="Escribe tu respuesta"></textarea><button id="j40ReplySend" class="j40-dash-button">Responder</button></div></article></div></div>
+   <div id="j40DashSettings" hidden><article class="j40-panel"><h3>Registro automático</h3><label class="j40-setting"><span>Dar acceso automáticamente después de verificar el correo.</span><input id="j40AutoSetting" type="checkbox"></label><p>Si desactivas esta opción, los nuevos usuarios quedarán pendientes de aprobación.</p></article><article class="j40-panel"><h3>Notificaciones</h3><p>Los avisos internos aparecen en la campanita. Los avisos por correo requieren conectar el servicio de envío en Supabase.</p></article></div>
+  </main>
+ </div>
+</section>
+<section id="j40MemberMessages" class="screen j40-member-messages"><div class="j40-panel-title"><h1>Mensajes con J40</h1><button id="j40BackCatalog" class="j40-dash-button">Volver al catálogo</button></div><article class="j40-panel"><div id="j40GuestThread"></div><p id="j40GuestTrack" hidden></p><textarea id="j40GuestText" maxlength="2000" placeholder="Escribe una consulta para Juan"></textarea><button id="j40GuestSend" class="j40-dash-button">Enviar consulta</button><p id="j40GuestStatus" role="status"></p></article></section>
+<section id="private" class="screen catalog"><div class="titlebar"><h1>Ideas para la canción terminada</h1><button id="logout" class="back">Cerrar sesión</button></div><div id="genres" class="genres"></div><div class="cols"><aside id="albums" class="albums"></aside><div class="tracks-col"><h2 id="albumTitle"></h2><p id="albumArtist" class="subtitle"></p><div id="privateTracks"></div></div><div id="privatePlayer" class="player"></div></div></section>
 <section id="public" class="screen catalog"><div id="publicLocal"><h1>Composiciones</h1><input id="search" class="field search" placeholder="Buscar una canción…"><div class="cols public-cols"><div class="tracks-col" id="publicTracks"></div><div class="player" id="publicPlayer"></div></div></div><div id="publicOnline" hidden>
   <div class="guitar-admin-header"><button id="publicEditToggle" class="small" hidden>Editar canciones públicas</button><button id="publicSignOut" class="back" hidden>Cerrar sesión</button></div>
   <div class="guitar-grid">
@@ -380,7 +439,7 @@ function status(t){$('status').textContent=t}
 async function save(t='Cambios guardados.'){if(!db)throw Error('Almacenamiento local no disponible');await put('data','catalog',data);status(t)}
 const run=fn=>async e=>{try{await fn(e)}catch(err){status('Error: '+err.message);console.error(err)}};
 function stop(){audio.pause();audio.removeAttribute('src');audio.load();selected=null}
-function show(v){if(v==='private'&&!local)v='gate';if(v==='onlinePrivate'&&!onlineSession)v='gate';if(v==='gate'&&!local&&onlineSession&&Date.now()<onlineSession.expiresAt)v='onlinePrivate';if(['admin','visual','builder','bioeditor'].includes(v)&&!local)v='home';if(view!==v){stop();if(view==='onlinePrivate')clearOnlineAudio();if(view==='public'&&!local&&typeof stopGuitarPlayer==='function')stopGuitarPlayer()}view=v;document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===v));document.querySelectorAll('nav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$('navComps').classList.toggle('active',['gate','private','public','onlinePrivate'].includes(v));$('drop').classList.remove('open');$('explore').setAttribute('aria-expanded','false');if(v==='private')renderPrivate();if(v==='public')renderPublic();if(v==='admin')renderAdmin();if(v==='visual')renderVisual();if(v==='builder')renderBuilder();if(v==='bioeditor')openRichEditor();if(v==='home')renderHomeBlocks();scrollTo(0,0)}
+function show(v){if(v==='j40Dashboard'&&(local||!j40IsAdmin()))v='home';if(v==='j40MemberMessages'&&(local||!j40ProfileMember||onlineSession?.role!=='guest'))v='gate';if(v==='private'&&!local)v='gate';if(v==='onlinePrivate'&&!onlineSession)v='gate';if(v==='gate'&&!local&&onlineSession&&Date.now()<onlineSession.expiresAt)v='onlinePrivate';if(['admin','visual','builder','bioeditor'].includes(v)&&!local)v='home';if(view!==v){stop();if(view==='onlinePrivate')clearOnlineAudio();if(view==='public'&&!local&&typeof stopGuitarPlayer==='function')stopGuitarPlayer()}view=v;document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===v));document.querySelectorAll('nav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$('navComps').classList.toggle('active',['gate','private','public','onlinePrivate'].includes(v));$('drop').classList.remove('open');$('explore').setAttribute('aria-expanded','false');if(v==='private')renderPrivate();if(v==='public')renderPublic();if(v==='admin')renderAdmin();if(v==='visual')renderVisual();if(v==='builder')renderBuilder();if(v==='bioeditor')openRichEditor();if(v==='home')renderHomeBlocks();if(v==='j40Dashboard'){onlineEditing=false;onlineModeControls();j40SetTab('summary');j40LoadDashboard()}scrollTo(0,0)}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
 $('navComps').onclick=()=>{show('home');$('drop').classList.add('open');$('explore').setAttribute('aria-expanded','true');$('explore').focus()};
 $('explore').onclick=()=>{$('drop').classList.toggle('open');$('explore').setAttribute('aria-expanded',String($('drop').classList.contains('open')))};
@@ -390,15 +449,18 @@ const J40_SUPABASE_URL='https://vfdizgruzfezkvdofayr.supabase.co';
 const J40_SUPABASE_PUBLIC_KEY='sb_publishable_TfJX46h--vb6bOb0sxWpdQ_MzrmvxXQ';
 const J40_GUEST_EMAIL='j40musicvideo+invitado@gmail.com';
 let onlineSession=null,onlineExpiryTimer=null,onlineLoginBusy=false,onlineAdminMode=false;
-function setOnlineMode(admin){
- onlineAdminMode=admin;
- $('onlineEmail').hidden=!admin;$('onlineEmail').required=admin;
- $('onlineEmail').value='';$('password').value='';
- $('onlineMode').textContent=admin?'Volver a acceso de invitado':'Acceso de administrador';
- $('onlineMode').setAttribute('aria-pressed',String(admin));
- $('gateMessage').textContent='';
+let j40LegacyLogin=false,j40SignupMode=false;
+function setOnlineMode(admin,legacy=false,signup=false){
+ onlineAdminMode=admin;j40LegacyLogin=!admin&&legacy;j40SignupMode=!admin&&!legacy&&signup;
+ $('onlineEmail').hidden=j40LegacyLogin;$('onlineEmail').required=!j40LegacyLogin;
+ $('onlineEmail').value='';$('password').value='';$('password').minLength=j40SignupMode?8:0;$('password').autocomplete=j40SignupMode?'new-password':'current-password';
+ $('j40GateSubmit').textContent=j40SignupMode?'Crear mi cuenta':'Acceder';$('j40SignupToggle').hidden=admin||j40LegacyLogin;$('j40SignupToggle').textContent=j40SignupMode?'Ya tengo cuenta':'Crear cuenta';
+ $('j40LegacyToggle').hidden=admin||j40SignupMode;$('j40LegacyToggle').textContent=j40LegacyLogin?'Acceso con correo':'Acceso con contraseña de invitado';
+ $('j40MemberNotice').hidden=admin;$('onlineMode').textContent=admin?'Volver a acceso de usuario':'Acceso de administrador';$('onlineMode').setAttribute('aria-pressed',String(admin));$('gateMessage').textContent='';
 }
 $('onlineMode').onclick=()=>{if(!onlineLoginBusy)setOnlineMode(!onlineAdminMode)};
+$('j40SignupToggle').onclick=()=>{if(!onlineLoginBusy)setOnlineMode(false,false,!j40SignupMode)};
+$('j40LegacyToggle').onclick=()=>{if(!onlineLoginBusy)setOnlineMode(false,!j40LegacyLogin)};
 async function onlineRequest(path,{token=null,body=null}={}){
  const headers={'apikey':J40_SUPABASE_PUBLIC_KEY,'Content-Type':'application/json'};
  if(token)headers.Authorization='Bearer '+token;
@@ -410,6 +472,7 @@ async function onlineRequest(path,{token=null,body=null}={}){
 let onlineCatalogBusy=false,onlineAudioUrl=null,onlineAudioRequest=0,onlineLayout=[],onlineRows=[],onlineGenreIndex=0,onlineProjectIndex=0,onlineAlbumIndex=0,onlineTargetSlot=null,onlineSelected=null;
 const onlineTrackFields='id,genre,project,album,title,format,size_bytes,ready,created_at,slot';
 function onlineAdminSession(){const session=onlineSession;if(!session||session.role!=='admin'||Date.now()>=session.expiresAt)throw Error('La sesi\u00f3n de administrador no est\u00e1 activa.');return session}
+function onlineReadSession(){const session=onlineSession;if(!session||!['admin','guest'].includes(session.role)||Date.now()>=session.expiresAt)throw Error('La sesión no está activa.');return session}
 function ensureOnlineSession(session){if(onlineSession!==session||Date.now()>=session.expiresAt)throw Error('La sesi\u00f3n termin\u00f3.')}
 async function catalogRequest(session,path,options={}){
  ensureOnlineSession(session);const headers={'apikey':J40_SUPABASE_PUBLIC_KEY,Authorization:'Bearer '+session.token,...options.headers};
@@ -433,13 +496,13 @@ async function changeOnlineAlbumMeta(key,value){
 $('onlineAddSlot').onclick=()=>{const cur=onlineCurrent();if(cur&&onlineCapacity(cur)<ONLINE_ALBUM_MAX)changeOnlineAlbumMeta('capacity',onlineCapacity(cur)+1)};
 $('onlineAlbumDate').onclick=()=>{const cur=onlineCurrent();if(!cur||!onlineIsEditor()||onlineCatalogBusy)return;const input=prompt('Fecha aproximada del álbum: AAAA o MM/AAAA (vacío para quitarla)',cur.a.date?.replace(/^(\d{4})-(\d{2})$/,'$2/$1')||'');if(input===null)return;let v=input.trim();if(!v){changeOnlineAlbumMeta('date',null);return}v=v.replace(/^(0[1-9]|1[0-2])\/(\d{4})$/,'$2-$1');if(!/^(19\d{2}|20\d{2})(?:-(0[1-9]|1[0-2]))?$/.test(v)){$('onlineUploadStatus').textContent='Escribe un año válido (AAAA) o mes/año (MM/AAAA).';return}changeOnlineAlbumMeta('date',v)};
 function occupiedSlots(cur=onlineCurrent()){const result=new Map(),rows=albumRows(cur);for(const row of rows)if(row.slot!=null)result.set(row.slot,row);for(const row of rows)if(row.slot==null){let n=1;while(result.has(n))n++;result.set(n,row)}return result}
-function clearOnlineAudio(){onlineAudioRequest++;const audio=$('onlineAudio');audio.pause();audio.removeAttribute('src');audio.load();if(onlineAudioUrl)URL.revokeObjectURL(onlineAudioUrl);onlineAudioUrl=null;onlineSelected=null;updateOnlinePlayer()}
+function clearOnlineAudio(){if(typeof j40PlaybackPrivate!=='undefined')j40PlaybackPrivate=null;onlineAudioRequest++;const audio=$('onlineAudio');audio.pause();audio.removeAttribute('src');audio.load();if(onlineAudioUrl)URL.revokeObjectURL(onlineAudioUrl);onlineAudioUrl=null;onlineSelected=null;updateOnlinePlayer()}
 function clearOnlineCatalog(){onlineLayout=[];onlineRows=[];onlineGenreIndex=onlineProjectIndex=onlineAlbumIndex=0;clearOnlineAudio();$('onlineAlbumTitle').textContent='';$('onlineAlbumArtist').textContent='';$('onlineAdminPanel').hidden=true;for(const id of ['onlineGenres','onlineAlbums','onlineTrackList','onlineCover','onlineStructureTools'])$(id).replaceChildren();for(const id of ['onlineFiles','onlineFolder','onlineCoverFile'])$(id).value='';$('onlineUploadStatus').textContent='';$('onlineCatalogStatus').textContent=''}
 function setCatalogBusy(value){onlineCatalogBusy=value;for(const id of ['onlineAddFiles','onlineFolderButton','onlineReload','onlineCoverButton','onlineAddSlot','onlineAlbumDate'])$(id).disabled=value;for(const root of ['onlineTrackList','onlineAlbums','onlineGenres'])for(const b of $(root).querySelectorAll('button'))b.disabled=value}
 function updateOnlinePlayer(){
  const audio=$('onlineAudio'),row=onlineSelected,cur=onlineCurrent(),duration=Number.isFinite(audio.duration)?audio.duration:0;
  $('onlineAudioTitle').textContent=row?.title||'Selecciona una canci\u00f3n';$('onlineAudioArtist').textContent=cur?.p.name||'';
- $('onlineSeek').disabled=!row||!duration;$('onlineSeek').value=duration?audio.currentTime/duration*1000:0;
+ if(typeof j40ProfileMember!=='undefined')$('j40ConsultTrack').hidden=!(j40ProfileMember&&onlineSession?.role==='guest'&&row);$('onlineSeek').disabled=!row||!duration;$('onlineSeek').value=duration?audio.currentTime/duration*1000:0;
  $('onlineNow').textContent=fmt(audio.currentTime||0);$('onlineDuration').textContent=fmt(duration);
  $('onlinePlay').disabled=!row;$('onlinePlay').textContent=audio.paused?'\u25b6':'\u2161';
  const ready=albumRows().filter(r=>r.ready),index=ready.findIndex(r=>r.id===row?.id);$('onlinePrev').disabled=index<=0;$('onlineNext').disabled=index<0||index>=ready.length-1;
@@ -487,14 +550,14 @@ async function moveOnlineProject(index,direction){
  finally{setCatalogBusy(false);if(onlineSession===session)renderOnlineCatalog()}
 }
 async function loadOnlineCatalog(){
- let session;try{session=onlineAdminSession()}catch{return}const status=$('onlineCatalogStatus');status.textContent='Cargando cat\u00e1logo...';
+ let session;try{session=onlineReadSession()}catch{return}const status=$('onlineCatalogStatus');status.textContent='Cargando cat\u00e1logo...';
  try{const [a,b]=await Promise.all([catalogRequest(session,'/rest/v1/j40_layout?id=eq.1&select=catalog'),catalogRequest(session,'/rest/v1/j40_tracks?select='+onlineTrackFields+'&order=created_at.asc')]);
  const layouts=await a.json(),rows=await b.json();ensureOnlineSession(session);if(!Array.isArray(layouts[0]?.catalog)||!Array.isArray(rows))throw Error('No se encontr\u00f3 la estructura del cat\u00e1logo.');
  onlineLayout=layouts[0].catalog;onlineRows=rows;renderOnlineCatalog();status.textContent='';
  }catch(error){if(onlineSession===session)status.textContent='No se pudo abrir el cat\u00e1logo. '+error.message}
 }
 async function playOnlineTrack(row){
- if(onlineCatalogBusy)return;let session;try{session=onlineAdminSession()}catch{return}
+ if(onlineCatalogBusy||!row?.ready)return;let session;try{session=onlineReadSession()}catch{return}
  clearOnlineAudio();const request=onlineAudioRequest;onlineSelected=row;renderOnlineCatalog();$('onlineCatalogStatus').textContent='Preparando audio...';
  try{const res=await catalogRequest(session,'/storage/v1/object/authenticated/j40-private/'+j40TrackPath(row));const blob=await res.blob();ensureOnlineSession(session);if(request!==onlineAudioRequest||view!=='onlinePrivate')return;
  onlineAudioUrl=URL.createObjectURL(blob);$('onlineAudio').src=onlineAudioUrl;$('onlineCatalogStatus').textContent='';await $('onlineAudio').play().catch(()=>{});
@@ -588,7 +651,7 @@ let onlineEditing=false;
 function onlineIsEditor(){return onlineEditing&&onlineSession?.role==='admin'}
 function onlineModeControls(){
  const admin=onlineSession?.role==='admin';
- $('onlineGlobalEdit').hidden=!admin;$('onlineEditToggle').hidden=!admin;$('onlineStructureTools').hidden=true;$('onlineEditActions').hidden=!onlineIsEditor();$('onlineSongActions').hidden=!onlineIsEditor();if(typeof syncDesignAccess==='function')syncDesignAccess();if(typeof syncGuitarAccess==='function')syncGuitarAccess();$('onlineUploadStatus').hidden=!onlineIsEditor();$('onlineCoverButton').hidden=!onlineIsEditor();$('onlineCoverRemove').hidden=!onlineIsEditor();
+ $('onlineGlobalEdit').hidden=!admin;$('onlineEditToggle').hidden=!admin;$('onlineStructureTools').hidden=true;$('onlineEditActions').hidden=!onlineIsEditor();$('onlineSongActions').hidden=!onlineIsEditor();if(typeof syncDesignAccess==='function')syncDesignAccess();if(typeof syncGuitarAccess==='function')syncGuitarAccess();if(typeof j40SyncAccess==='function')j40SyncAccess();$('onlineUploadStatus').hidden=!onlineIsEditor();$('onlineCoverButton').hidden=!onlineIsEditor();$('onlineCoverRemove').hidden=!onlineIsEditor();
  $('onlineEditToggle').textContent=onlineEditing?'Ver p\u00e1gina final':'Editar p\u00e1gina';$('onlineGlobalEdit').textContent=onlineEditing?'Ver p\u00e1gina final':'Editor';$('onlineModeTitle').hidden=!onlineIsEditor();
 }
 function setOnlineEditing(value){if(onlineSession?.role!=='admin'||onlineCatalogBusy)return;onlineEditing=!!value;onlineModeControls();renderOnlineCatalog()}
@@ -660,9 +723,9 @@ function replaceOnlineTrack(row){
 }
 $('onlineCoverRemove').onclick=async()=>{if(!onlineIsEditor()||onlineCatalogBusy||!onlineCurrent()?.a.cover)return;let session;try{session=onlineAdminSession()}catch{return}if(!confirm('Quitar la portada de este \u00e1lbum?'))return;setCatalogBusy(true);try{const next=JSON.parse(JSON.stringify(onlineLayout));next[onlineGenreIndex].projects[onlineProjectIndex].albums[onlineAlbumIndex].cover=null;onlineLayout=await saveOnlineLayout(session,next,'cover');$('onlineUploadStatus').textContent='Portada eliminada.'}catch(e){$('onlineUploadStatus').textContent=e.message}finally{setCatalogBusy(false);if(onlineSession===session)renderOnlineCatalog()}};
 
-function openOnlineCatalog(role){onlineEditing=false;onlineModeControls();$('onlineAdminPanel').hidden=role!=='admin';$('onlineAccessPanel').hidden=role==='admin';if(role==='admin')loadOnlineCatalog()}
+function openOnlineCatalog(role){onlineEditing=false;onlineModeControls();const allowed=role==='admin'||role==='guest';$('onlineAdminPanel').hidden=!allowed;$('onlineAccessPanel').hidden=allowed;if(allowed)loadOnlineCatalog()}
 async function onlineSignOut(message=''){
- const token=onlineSession?.token;onlineSession=null;clearTimeout(onlineExpiryTimer);onlineExpiryTimer=null;
+ const token=onlineSession?.token;onlineSession=null;if(typeof j40ProfileMember!=='undefined')j40ProfileMember=false;clearTimeout(onlineExpiryTimer);onlineExpiryTimer=null;
  onlineEditing=false;onlineModeControls();clearOnlineCatalog();$('onlineAccessPanel').hidden=false;setOnlineMode(false);$('onlineRoleTitle').textContent='Acceso autorizado';$('onlineRoleMessage').textContent='';
  if(!local)show(message?'gate':'home');$('gateMessage').textContent=message;
  if(token)try{await onlineRequest('/auth/v1/logout?scope=local',{token})}catch{}
@@ -672,26 +735,31 @@ $('gateForm').onsubmit=async e=>{
  e.preventDefault();
  if(local){$('gateMessage').textContent='Usa la vista previa local. Para el acceso real abre J40 Music en internet.';return}
  if(onlineLoginBusy)return;
- const email=onlineAdminMode?$('onlineEmail').value.trim():J40_GUEST_EMAIL,password=$('password').value;
+ const email=j40LegacyLogin?J40_GUEST_EMAIL:$('onlineEmail').value.trim(),password=$('password').value;
  const expectedRole=onlineAdminMode?'admin':'guest';
- if(!email||!password){$('gateMessage').textContent=onlineAdminMode?'Introduce tu correo y contraseña.':'Introduce tu contraseña de acceso.';return}
+ if(!email||!password){$('gateMessage').textContent='Introduce tu correo y contraseña.';return}if(j40SignupMode&&password.length<8){$('gateMessage').textContent='La contraseña debe tener al menos 8 caracteres.';return}
  onlineLoginBusy=true;const submit=$('gateForm').querySelector('button.outline');submit.disabled=true;$('gateMessage').textContent='Comprobando acceso seguro...';
  let token=null;
  try{
+  if(j40SignupMode){
+   const redirect='https://j40music-ia.github.io/';
+   await onlineRequest('/auth/v1/signup?redirect_to='+encodeURIComponent(redirect),{body:{email,password,data:{j40_signup:'j40-v1'}}});
+   setOnlineMode(false);$('gateMessage').textContent='Revisa tu correo para confirmar la cuenta. Después podrás entrar con tu contraseña.';return;
+  }
   const session=await onlineRequest('/auth/v1/token?grant_type=password',{body:{email,password}});
   token=session?.access_token;
   if(!token)throw Error('Sesión no válida');
-  const role=await onlineRequest('/rest/v1/rpc/j40_role',{token,body:{}});
-  if(role!==expectedRole){$('gateMessage').textContent='Esta cuenta no tiene autorización activa.';throw Error('NO_ACCESS')}
+  const role=await onlineRequest('/rest/v1/rpc/j40_access_role',{token,body:{}});
+  if(role!==expectedRole){$('gateMessage').textContent=role==='pending'?'Tu cuenta está pendiente de aprobación.':role==='blocked'?'Tu acceso ha sido desactivado.':'Esta cuenta no tiene autorización activa.';throw Error('NO_ACCESS')}
   const duration=Math.max(1,Math.min(Number(session.expires_in)||3600,3600))*1000;
-  onlineSession={token,role,expiresAt:Date.now()+duration};
+  onlineSession={token,role,expiresAt:Date.now()+duration};if(typeof j40ProfileMember!=='undefined')j40ProfileMember=role==='guest'&&await onlineRequest('/rest/v1/rpc/j40_is_member',{token,body:{}})===true;
   clearTimeout(onlineExpiryTimer);onlineExpiryTimer=setTimeout(()=>onlineSignOut('La sesión ha caducado. Accede nuevamente.'),duration);
   $('onlineRoleTitle').textContent=role==='admin'?'Administrador J40':'Invitado profesional';
   $('onlineRoleMessage').textContent=role==='admin'?'Tu identidad y permiso de administrador se han verificado en el servidor.':'Tu permiso de invitado se ha verificado en el servidor.';
-  $('gateMessage').textContent='';show('onlinePrivate');openOnlineCatalog(role);
+  $('gateMessage').textContent='';show('onlinePrivate');openOnlineCatalog(role);if(typeof j40Analytics==='function')j40Analytics('login');
  }catch(err){
   onlineSession=null;
-  if(err.message!=='NO_ACCESS')$('gateMessage').textContent='No se pudo acceder. Comprueba tus datos e inténtalo nuevamente.';
+  if(err.message!=='NO_ACCESS')$('gateMessage').textContent=j40SignupMode?'No se pudo crear la cuenta. Comprueba el correo y la disponibilidad del servicio de confirmación.':'No se pudo acceder. Comprueba tus datos e inténtalo nuevamente.';
   if(token)try{await onlineRequest('/auth/v1/logout?scope=local',{token})}catch{}
  }finally{$('password').value='';submit.disabled=false;onlineLoginBusy=false}
 };
@@ -1000,12 +1068,12 @@ async function loadGuitarSongs({preserveStatus=false}={}){
 function openGuitarCatalog(){
  $('publicLocal').hidden=true;$('publicOnline').hidden=false;$('publicPortrait').src=SITE_BACK;syncGuitarAccess();paintGuitarSongs();loadGuitarSongs();
 }
-function stopGuitarPlayer(){const a=$('publicAudio');a.pause();a.removeAttribute('src');a.load();guitarSelectedId=null;updateGuitarPlayer()}
+function stopGuitarPlayer(){if(typeof j40PlaybackPublic!=='undefined')j40PlaybackPublic=null;const a=$('publicAudio');a.pause();a.removeAttribute('src');a.load();guitarSelectedId=null;updateGuitarPlayer()}
 function updateGuitarPlayer(){
  const a=$('publicAudio'),row=guitarSongs.find(r=>r.id===guitarSelectedId),idx=guitarSongs.indexOf(row);const duration=Number.isFinite(a.duration)&&a.duration>0?a.duration:(row?.duration_seconds||0);$('publicSongTitle').textContent=row?.title||'Selecciona una canción';$('publicTime').textContent=fmt(a.currentTime||0);$('publicDuration').textContent=fmt(duration);$('publicSeek').disabled=!row||!duration;$('publicSeek').value=duration?Math.round(1000*(a.currentTime||0)/duration):0;$('publicPlay').disabled=!row&&!guitarSongs.length;$('publicPlay').textContent=a.paused?'▶':'Ⅱ';$('publicPlay').setAttribute('aria-label',a.paused?'Reproducir':'Pausar');$('publicPrev').disabled=idx<=0;$('publicNext').disabled=idx<0||idx===guitarSongs.length-1
 }
 function playGuitarSong(row){
- if(!row||!guitarValidRow(row))return;const a=$('publicAudio');if(guitarSelectedId===row.id){if(!a.paused){a.pause();return}}else{guitarSelectedId=row.id;a.src=guitarAudioUrl(row);a.load()}
+ if(!row||!guitarValidRow(row))return;const a=$('publicAudio');if(guitarSelectedId===row.id){if(!a.paused){a.pause();return}}else{if(typeof j40PlaybackPublic!=='undefined')j40PlaybackPublic=null;guitarSelectedId=row.id;a.src=guitarAudioUrl(row);a.load()}
  guitarStatus('');a.play().catch(()=>guitarStatus('No se pudo reproducir la grabación. Intenta nuevamente.'));updateGuitarPlayer();paintGuitarSongs();
 }
 function guitarStep(dir){const i=guitarSongs.findIndex(r=>r.id===guitarSelectedId);if(i>=0&&guitarSongs[i+dir])playGuitarSong(guitarSongs[i+dir])}
@@ -1053,6 +1121,92 @@ $('publicReplaceFile').onchange=async()=>{
  }catch(e){guitarStatus('No se completó el reemplazo: '+e.message)}finally{setGuitarBusy(false);if(onlineSession===session)await loadGuitarSongs({preserveStatus:true})}
 };
 
-(async()=>{if(local){$('localbar').classList.remove('hidden');$('preview').classList.remove('hidden');$('editBiography').classList.remove('hidden');$('editContact').classList.remove('hidden');try{db=await openDB();data=await get('data','catalog')||data;await put('data','catalog',data)}catch(e){console.error(e);status('No se pudo abrir el almacenamiento local.')}}else{$('onlineMode').hidden=false;$('password').required=true;setOnlineMode(false)}await identity();if(!local){siteBioOriginal=$('bio').innerHTML;const temp=$('bio').cloneNode(true);temp.querySelector('h1')?.remove();siteBioPlain=[...temp.children].map(n=>n.textContent).join('\n\n')||temp.textContent;applySiteDesign();loadSiteDesign()}show('home')})();
+/* J40 registered members, administrator dashboard and inbox. Never stores passwords or tokens in browser storage. */
+let j40DashData=null,j40DashTab='summary',j40CurrentThread=null,j40DashSeq=0,j40GuestTrack=null,j40InboxRows=[],j40ProfileMember=false;
+const j40Fmt=n=>Number(n||0).toLocaleString('es-CL');
+const j40Date=value=>value?new Date(value).toLocaleString('es-CL',{dateStyle:'short',timeStyle:'short'}):'—';
+const j40StatusLabel=s=>({active:'Activo',pending:'Pendiente',blocked:'Bloqueado'}[s]||s);
+function j40ValidSession(){try{return onlineReadSession()}catch{return null}}
+function j40IsAdmin(){try{return !!onlineAdminSession()}catch{return false}}
+function j40SyncAccess(){
+ const admin=!local&&j40IsAdmin(),guest=!local&&onlineSession?.role==='guest'&&j40ProfileMember;
+ $('j40DashboardNav').hidden=!admin;$('j40MemberMsgNav').hidden=!guest;$('j40MemberMsgShortcut').hidden=!guest;
+ $('j40ConsultTrack').hidden=!guest||!onlineSelected;
+ if(!admin){j40DashData=null;j40CurrentThread=null;j40DashSeq++;$('j40NotifyBox').hidden=true;for(const id of ['j40NotifyList','j40RecentUsers','j40AllUsers','j40MemberEvents','j40Thread','j40Inbox','j40MessagePreview','j40TopSongs'])$(id).replaceChildren();for(const id of ['j40Visits','j40Users','j40Plays','j40MessagesCount'])$(id).textContent='—'}
+ if(!guest){$('j40GuestThread').replaceChildren();$('j40GuestText').value='';j40GuestTrack=null}
+}
+async function j40Rpc(name,payload={},admin=true){
+ const session=admin?onlineAdminSession():onlineReadSession();
+ const r=await catalogRequest(session,'/rest/v1/rpc/'+name,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});return r.json();
+}
+function j40Notice(message){$('j40DashStatus').textContent=message}
+function j40SetTab(tab){
+ if(!j40IsAdmin())return;
+ j40DashTab=tab;const tabs={summary:['j40DashSummary','Resumen de actividad'],users:['j40DashUsers','Usuarios registrados'],messages:['j40DashMessages','Mensajes y solicitudes'],settings:['j40DashSettings','Configuración']};
+ for(const [key,[id]] of Object.entries(tabs))$(id).hidden=key!==tab;
+ document.querySelectorAll('.j40-sidebar [data-j40-tab]').forEach(b=>b.classList.toggle('active',b.dataset.j40Tab===tab));
+ $('j40DashTitle').textContent=tabs[tab][1];
+ if(tab==='summary'&&j40DashData)j40DrawChart(j40DashData.daily||[]);
+ if(tab==='messages')j40LoadInbox();
+}
+function j40OpenDashboard(){if(!j40IsAdmin())return;show('j40Dashboard')}
+function j40RenderUsers(target,users,compact=false){
+ target.replaceChildren();if(!users.length){target.append(el('p','','Todavía no hay usuarios registrados.'));return}
+ const wrap=el('div','j40-table-wrap'),table=el('table','j40-user-table'),head=el('thead'),header=el('tr');
+ for(const name of ['Usuario','Último acceso','Reproducciones','Acceso','Acciones'])header.append(el('th','',name));head.append(header);table.append(head);
+ const body=el('tbody');for(const u of users){const tr=el('tr');for(const value of [u.email,j40Date(u.last_seen),j40Fmt(u.plays)])tr.append(el('td','',value));tr.append(el('td','j40-status '+u.status,j40StatusLabel(u.status)));const actions=el('td');actions.append(button('Ver actividad',()=>j40ViewMember(u),'j40-link'));
+ if(!compact){const label=u.status==='active'?'Bloquear':'Autorizar';actions.append(button(label,()=>j40ChangeMember(u,u.status==='active'?'blocked':'active'),'j40-link'))}tr.append(actions);body.append(tr)}table.append(body);wrap.append(table);target.append(wrap);
+}
+function j40DrawChart(rows){
+ const c=$('j40ActivityChart');if(!c||c.hidden||view!=='j40Dashboard'||j40DashTab!=='summary')return;const rect=c.getBoundingClientRect();if(!rect.width)return;
+ const dpr=window.devicePixelRatio||1,w=rect.width,h=210;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);const ctx=c.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ const range=Number($('j40Range').value)||30,series=[],today=new Date(),map=new Map(rows.map(r=>[r.day,r]));for(let d=range-1;d>=0;d--){const day=new Date(today);day.setDate(day.getDate()-d);const iso=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'America/Santiago'}).format(day);series.push({date:iso,visits:Number(map.get(iso)?.visits||0),plays:Number(map.get(iso)?.plays||0)})}
+ const left=34,top=10,right=10,bottom=28,iw=w-left-right,ih=h-top-bottom,max=Math.max(4,...series.flatMap(r=>[r.visits,r.plays]));const ymax=Math.ceil(max/4)*4;
+ ctx.font='11px Arial';ctx.textAlign='right';ctx.fillStyle='#c2b599';ctx.strokeStyle='#383024';for(let n=0;n<=4;n++){const y=top+ih*n/4;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();ctx.fillText(String(Math.round(ymax*(1-n/4))),left-7,y+4)}
+ const x=i=>left+iw*i/Math.max(1,series.length-1);ctx.textAlign='center';for(let i=0;i<series.length;i+=Math.max(1,Math.ceil(series.length/6)))ctx.fillText(series[i].date.slice(5),x(i),h-7);
+ for(const [key,color] of [['visits','#d0ad63'],['plays','#f5e6cf']]){ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();series.forEach((r,i)=>{const y=top+ih*(1-r[key]/ymax);if(i)ctx.lineTo(x(i),y);else ctx.moveTo(x(i),y)});ctx.stroke()}
+}
+function j40RenderDashboard(){
+ if(!j40DashData||!j40IsAdmin())return;const d=j40DashData;
+ $('j40Visits').textContent=j40Fmt(d.visits);$('j40Users').textContent=j40Fmt(d.users);$('j40Plays').textContent=j40Fmt(d.plays);$('j40MessagesCount').textContent=j40Fmt(d.messages);$('j40Unread').textContent=j40Fmt(d.unread);$('j40Unread').hidden=!d.unread;
+ $('j40AutoSummary').textContent=d.automatic?'Activo · acceso después de verificar el correo':'Desactivado · requiere tu autorización';$('j40AutoSetting').checked=!!d.automatic;
+ $('j40TopSongs').replaceChildren();for(const [i,r] of (d.top||[]).entries()){const line=el('div','j40-row');line.append(el('span','',String(i+1)+'. '+r.title),el('span','',j40Fmt(r.plays)));$('j40TopSongs').append(line)}if(!d.top?.length)$('j40TopSongs').append(el('p','','Todavía no hay reproducciones.'));
+ j40RenderUsers($('j40RecentUsers'),(d.members||[]).slice(0,5),true);j40RenderUserSearch();
+ $('j40NotifyList').replaceChildren();const unread=(d.members||[]).filter(u=>!u.seen_at);for(const u of unread.slice(0,20)){const line=el('div','j40-row');const info=el('div');info.append(el('strong','','Nuevo usuario registrado'),el('p','',u.email+' · '+j40StatusLabel(u.status)+' · '+j40Date(u.created_at)));line.append(info,button('Ver usuario',()=>{$('j40NotifyBox').hidden=true;j40ViewMember(u)},'j40-link'));$('j40NotifyList').append(line)}if(!unread.length)$('j40NotifyList').append(el('p','','No hay notificaciones nuevas.'));
+ j40DrawChart(d.daily||[]);$('j40MessagePreview').replaceChildren(el('p','',d.messages?j40Fmt(d.messages)+' consulta(s) pendientes de lectura.':'No hay consultas nuevas.'));
+}
+function j40RenderUserSearch(){if(!j40DashData)return;const query=$('j40UserSearch').value.trim().toLowerCase();j40RenderUsers($('j40AllUsers'),(j40DashData.members||[]).filter(u=>u.email.toLowerCase().includes(query)))}
+async function j40LoadDashboard(){if(!j40IsAdmin())return;const seq=++j40DashSeq;j40Notice('Cargando estadísticas…');try{const data=await j40Rpc('j40_dashboard',{p_days:Number($('j40Range').value)||30});if(seq!==j40DashSeq||!j40IsAdmin())return;j40DashData=data;j40RenderDashboard();j40Notice('')}catch(e){if(seq===j40DashSeq)j40Notice('No se pudo abrir el panel. '+e.message)}}
+async function j40ViewMember(u){if(!j40IsAdmin())return;j40SetTab('users');$('j40MemberDetails').hidden=false;$('j40MemberTitle').textContent=u.email;$('j40MemberEvents').replaceChildren(el('p','','Cargando actividad…'));try{const rows=await j40Rpc('j40_member_activity',{p_user:u.user_id});if(!j40IsAdmin()||$('j40MemberTitle').textContent!==u.email)return;$('j40MemberEvents').replaceChildren();for(const e of rows){const line=el('div','j40-row');line.append(el('span','',e.kind==='play'?'Reproducción: '+e.title:e.kind==='login'?'Inicio de sesión':'Visita'),el('span','',j40Date(e.created_at)));$('j40MemberEvents').append(line)}if(!rows.length)$('j40MemberEvents').append(el('p','','Aún no hay actividad registrada.'))}catch(e){j40Notice(e.message)}}
+async function j40ChangeMember(u,status){if(!j40IsAdmin()||!confirm((status==='blocked'?'Bloquear':'Autorizar')+' el acceso de '+u.email+'?'))return;try{if(await j40Rpc('j40_set_member',{p_user:u.user_id,p_status:status})!==true)throw Error('No se confirmó el cambio.');await j40LoadDashboard()}catch(e){j40Notice(e.message)}}
+async function j40FetchMessages(admin=true){const s=admin?onlineAdminSession():onlineReadSession();const r=await catalogRequest(s,'/rest/v1/j40_messages?select=id,user_id,direction,body,track_id,track_title,created_at,read_at&order=created_at.desc&limit=500');return r.json()}
+function j40ThreadRender(target,rows){target.replaceChildren();for(const r of [...rows].reverse()){const item=el('div','j40-thread-item '+r.direction),meta=el('small','', (r.direction==='reply'?'J40':'Usuario')+' · '+j40Date(r.created_at)+(r.track_title?' · '+r.track_title:''));item.append(meta,el('div','',r.body));target.append(item)}if(!rows.length)target.append(el('p','','Aún no hay mensajes.'));target.scrollTop=target.scrollHeight}
+async function j40LoadInbox(){if(!j40IsAdmin())return;try{const rows=await j40FetchMessages();if(!j40IsAdmin())return;j40InboxRows=rows;$('j40Inbox').replaceChildren();const ids=[...new Set(rows.map(r=>r.user_id))];for(const id of ids){const u=j40DashData?.members?.find(x=>x.user_id===id),label=u?.email||'Usuario registrado';const unread=rows.filter(r=>r.user_id===id&&r.direction==='incoming'&&!r.read_at).length;$('j40Inbox').append(button(label+(unread?' · '+unread+' nuevo(s)':''),()=>j40OpenThread(id),'j40-dash-button'))}if(!ids.length)$('j40Inbox').append(el('p','','Todavía no hay consultas.'));if(j40CurrentThread&&ids.includes(j40CurrentThread))j40ThreadRender($('j40Thread'),rows.filter(r=>r.user_id===j40CurrentThread))}catch(e){j40Notice(e.message)}}
+async function j40OpenThread(id){if(!j40IsAdmin())return;j40CurrentThread=id;$('j40ThreadTitle').textContent=j40DashData?.members?.find(x=>x.user_id===id)?.email||'Usuario registrado';$('j40ReplyForm').hidden=false;j40ThreadRender($('j40Thread'),j40InboxRows.filter(r=>r.user_id===id));try{await j40Rpc('j40_read_messages',{p_user:id});await j40LoadDashboard();await j40LoadInbox()}catch(e){j40Notice(e.message)}}
+async function j40OpenGuestMessages(track=null){if(!j40ProfileMember||onlineSession?.role!=='guest')return;j40GuestTrack=track;show('j40MemberMessages');$('j40GuestTrack').hidden=!track;$('j40GuestTrack').textContent=track?'Consultar por: '+track.title:'';try{const rows=await j40FetchMessages(false);if(view==='j40MemberMessages'&&j40ProfileMember)j40ThreadRender($('j40GuestThread'),rows)}catch(e){$('j40GuestStatus').textContent=e.message}}
+function j40Analytics(kind,source=null,track=null,eventId=null){
+ if(local||onlineSession?.role==='admin')return;const s=onlineSession;if(s&&Date.now()>=s.expiresAt)return;try{const body={p_event:eventId||crypto.randomUUID(),p_kind:kind,p_source:source,p_track:track};const headers={apikey:J40_SUPABASE_PUBLIC_KEY,'Content-Type':'application/json'};if(s)headers.Authorization='Bearer '+s.token;fetch(J40_SUPABASE_URL+'/rest/v1/rpc/j40_record_activity',{method:'POST',headers,body:JSON.stringify(body),credentials:'omit',cache:'no-store',keepalive:true}).catch(()=>{})}catch{}
+}
+function j40CountVisit(){if(local)return;try{const key='j40-visit-'+new Date().toLocaleDateString('en-CA',{timeZone:'America/Santiago'});if(!sessionStorage.getItem(key)){sessionStorage.setItem(key,'1');j40Analytics('visit')}}catch{j40Analytics('visit')}}
+let j40PlaybackPrivate=null,j40PlaybackPublic=null;
+function j40CountPlayback(mode,row){if(!row)return;if(mode==='private'){if(j40PlaybackPrivate===row.id)return;j40PlaybackPrivate=row.id}else{if(j40PlaybackPublic===row.id)return;j40PlaybackPublic=row.id}j40Analytics('play',mode,row.id)}
+$('onlineAudio').addEventListener('play',()=>{if(view==='onlinePrivate'&&onlineSelected)j40CountPlayback('private',onlineSelected)});
+$('publicAudio').addEventListener('play',()=>{if(view==='public'){const row=guitarSongs.find(r=>r.id===guitarSelectedId);if(row)j40CountPlayback('public',row)}});
+$('j40DashboardNav').onclick=()=>j40OpenDashboard();$('j40DashPublic').onclick=()=>show('home');$('j40DashLogout').onclick=()=>onlineSignOut();
+$('j40DashCatalog').onclick=()=>show('onlinePrivate');$('j40DashPublicSongs').onclick=()=>{$('publicManageShortcut').click()};
+$('j40DashRefresh').onclick=()=>{j40LoadDashboard();if(j40DashTab==='messages')j40LoadInbox()};$('j40Range').onchange=()=>j40LoadDashboard();
+$('j40Bell').onclick=()=>{$('j40NotifyBox').hidden=!$('j40NotifyBox').hidden;if(!$('j40NotifyBox').hidden)j40LoadDashboard()};
+$('j40MarkRead').onclick=async()=>{try{await j40Rpc('j40_read_notifications');await j40LoadDashboard()}catch(e){j40Notice(e.message)}};
+$('j40AutoSetting').onchange=async()=>{const desired=$('j40AutoSetting').checked;$('j40AutoSetting').disabled=true;try{await j40Rpc('j40_set_registration',{p_auto:desired});await j40LoadDashboard()}catch(e){$('j40AutoSetting').checked=!desired;j40Notice(e.message)}finally{$('j40AutoSetting').disabled=false}};
+$('j40UserSearch').oninput=j40RenderUserSearch;$('j40CloseDetails').onclick=()=>{$('j40MemberDetails').hidden=true};
+$('j40ReplySend').onclick=async()=>{const body=$('j40ReplyText').value.trim(),id=j40CurrentThread;if(!body||!id||!j40IsAdmin())return;$('j40ReplySend').disabled=true;try{await j40Rpc('j40_send_message',{p_body:body,p_track:null,p_user:id});$('j40ReplyText').value='';await j40LoadInbox()}catch(e){j40Notice(e.message)}finally{$('j40ReplySend').disabled=false}};
+$('j40MemberMsgNav').onclick=()=>j40OpenGuestMessages();$('j40MemberMsgShortcut').onclick=()=>j40OpenGuestMessages();$('j40ConsultTrack').onclick=()=>j40OpenGuestMessages(onlineSelected);
+$('j40BackCatalog').onclick=()=>show('onlinePrivate');
+$('j40GuestSend').onclick=async()=>{const body=$('j40GuestText').value.trim();if(!body||!j40ProfileMember)return;$('j40GuestSend').disabled=true;try{await j40Rpc('j40_send_message',{p_body:body,p_track:j40GuestTrack?.id||null,p_user:null},false);$('j40GuestText').value='';$('j40GuestStatus').textContent='Consulta enviada.';await j40OpenGuestMessages()}catch(e){$('j40GuestStatus').textContent=e.message}finally{$('j40GuestSend').disabled=false}};
+document.querySelectorAll('[data-j40-tab]').forEach(b=>b.onclick=()=>j40SetTab(b.dataset.j40Tab));
+window.addEventListener('resize',()=>{if(j40DashData)j40DrawChart(j40DashData.daily||[])});
+setInterval(async()=>{if(view==='j40Dashboard'&&j40IsAdmin())j40LoadDashboard();const session=onlineSession;if(session?.role==='guest'){try{const role=await onlineRequest('/rest/v1/rpc/j40_access_role',{token:session.token,body:{}});if(onlineSession===session&&role!=='guest')await onlineSignOut('Tu acceso ya no está habilitado.')}catch{}}},45000);
+
+(async()=>{if(local){$('localbar').classList.remove('hidden');$('preview').classList.remove('hidden');$('editBiography').classList.remove('hidden');$('editContact').classList.remove('hidden');try{db=await openDB();data=await get('data','catalog')||data;await put('data','catalog',data)}catch(e){console.error(e);status('No se pudo abrir el almacenamiento local.')}}else{$('onlineMode').hidden=false;$('password').required=true;setOnlineMode(false)}await identity();if(!local){siteBioOriginal=$('bio').innerHTML;const temp=$('bio').cloneNode(true);temp.querySelector('h1')?.remove();siteBioPlain=[...temp.children].map(n=>n.textContent).join('\n\n')||temp.textContent;applySiteDesign();loadSiteDesign()}show('home');if(!local){j40CountVisit();if(/(?:access_token=|error_description=|type=signup)/.test(location.hash)){const failed=location.hash.includes('error=');history.replaceState(null,'',location.pathname+location.search);show('gate');$('gateMessage').textContent=failed?'El enlace no es válido o ha caducado.':'Correo confirmado. Ingresa con tu cuenta.';}}})();
 </script>
 </body></html>
